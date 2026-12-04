@@ -274,7 +274,6 @@ button:active:not(:disabled){transform:scale(.98)}
  body.fit .dash2{flex:1}
  body.fit .chartbox{flex:1;height:auto;min-height:200px}
 }
-}
 @media (max-width:999px){.dash2{grid-template-columns:1fr}}
 @media (max-width:900px){.sh .big{font-size:48px}.kgrid{grid-auto-rows:auto}.ctl .sp{display:none}}
 
@@ -547,6 +546,80 @@ body.ro .sh .go,body.ro .pfoot .cta,body.ro .nodata .cta{opacity:.45;filter:gray
 .pfoot .ghost:hover{background:#F6F2FD}
 .row.need-hi{animation:needhi 1.8s ease-out}
 @keyframes needhi{0%,40%{box-shadow:0 0 0 4px rgba(229,122,0,.45);border-radius:14px}100%{box-shadow:0 0 0 0 rgba(229,122,0,0)}}
+
+/* ---------- phone layout (≤640px): own compact sizes, bottom tab bar, nothing wider than the screen ---------- */
+svg[role=img]{max-width:100%;height:auto}
+@media (max-width:640px){
+ html,body{overflow-x:hidden}
+ body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+ .rail{padding:8px 12px;gap:8px;min-height:56px}
+ .brand .mk{width:36px;height:36px}.brand .mk img{width:30px;height:30px}.brand b{font-size:14px;line-height:1.1}
+ .rail .who{margin-left:auto}
+ .rail .who .whoin span{display:none}.rail .who button,.rail .whobtn{min-height:36px;padding:0 12px;font-size:13px}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#4B2A9A,#3A1F7E);box-shadow:0 -8px 24px -12px rgba(30,10,80,.6)}
+ .nav a{flex-direction:column;justify-content:center;gap:2px;min-height:56px;padding:4px 2px;border-radius:14px;font-size:12px;text-align:center}
+ .nav a span{display:block!important;line-height:1.2}
+ .nav .ico{width:22px;height:22px}.nav a .lk{position:absolute;width:13px;height:13px;margin:0;transform:translate(16px,-12px)}
+ .nav a{position:relative}
+ .page{padding:0 12px 24px}
+ .factory{height:150px!important;opacity:.55}
+ .head{gap:10px;padding:12px 0 6px}
+ .head .title .ico,.head .title>svg{width:28px;height:28px}
+ .head h1{font-size:21px}
+ .head .title p,.head .title .sub,.head .title small{display:none}
+ .date{width:100%;padding:3px}.date button{width:34px;height:34px}.date .tdy{padding:0 12px;font-size:14px}
+ .date .dv b{font-size:15px!important}.date .dv small{font-size:11px}
+ /* dashboard: comparison table first, then compact shift cards */
+ .shs{gap:12px}
+ .shs .sh.day{order:-1}
+ .sh{min-height:0;padding:14px 14px 12px;border-radius:18px}
+ .sh-hd .nm .L{font-size:34px!important}.sh-hd .nm small{font-size:15px!important}.sh-hd .nm.day .L{font-size:22px!important}
+ .sh-hd .tm{font-size:12px!important;padding:2px 9px!important}
+ .sh .state{margin-top:8px;font-size:14px}
+ .cmp{gap:8px!important;margin-top:8px!important}.cm{padding:8px 10px!important}.cm span{font-size:12px!important}.cm b{font-size:22px!important}
+ .sh .yl{margin-top:8px!important;font-size:13px!important}.sh .go{min-height:40px;margin-top:10px;font-size:15px;padding:0 14px}
+ .sh .more{font-size:13px}.sh .wm{width:80px;height:80px}
+ .sh .abc td{font-size:16px;padding:5px 4px}.sh .abc th{font-size:15px}
+ .sh.off{padding:10px 14px}.sh.off .offnote{display:none}
+ /* panels */
+ .card{padding:14px 14px 12px;border-radius:18px}
+ .card h2{font-size:17px;gap:8px}.card h2 .ico{width:22px;height:22px}
+ .grid2,.dash2,.cols{gap:12px;margin-top:12px}
+ .kgrid{gap:8px;margin:10px 0}.kt{padding:10px 12px!important}.kt b{font-size:24px!important}
+ .khd{flex-wrap:wrap;gap:8px}
+ .ctl{gap:8px}.seg button{min-height:34px;padding:0 10px;font-size:13px}
+ .chartbox{margin:0 -4px}
+ /* history page */
+ .tctl{justify-content:flex-start}
+ .tflow{grid-template-columns:1fr 1fr!important;gap:8px}.tflow .st{padding:10px 12px}.tflow .st .v{font-size:22px!important}.tflow .st .s{font-size:11px}
+ .ttable h2 small{display:none}
+ .ttable .tbl{margin:10px -6px 0;padding:0}
+ #app .card.tchart .chartbox{height:230px}#app .card.tchart .chartbox svg{height:100%;width:100%}
+ .ttable table.tt{min-width:0}.ttable colgroup col:first-child{width:22%!important}
+ .ttable th,.ttable td{padding:8px 4px}.ttable td b{font-size:16px}.ttable td small{font-size:10.5px}.ttable td.l b{font-size:14px}
+ /* input page */
+ .shifts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+ .shift{flex-direction:column;justify-content:center;gap:4px;min-height:0;padding:8px 4px;border-radius:16px;text-align:center;width:auto!important}
+ .shift .L{font-size:26px;line-height:1}.shift>div b{display:none}.shift>div small{font-size:11px;white-space:nowrap}
+ .shift .chip{font-size:11px;padding:1px 8px;margin:0}
+ .flow{grid-template-columns:1fr 1fr!important;gap:8px}.flow .st{padding:10px 12px}.flow .st .v{font-size:22px}
+ .row{gap:8px;grid-template-columns:28px minmax(0,1fr) auto!important}.row .no{width:26px;height:26px;font-size:13px}
+ .row .lab .t{font-size:15px;line-height:1.25}.row .lab .tag{display:none}.row .lab small{font-size:11.5px;line-height:1.3}
+ .val{width:118px!important;min-height:48px}.val.edit{width:118px!important}.val.edit input{font-size:18px;width:100%;min-width:0}.val u{font-size:11px}
+ .save{min-height:52px;font-size:17px}
+ /* popups fill the screen width */
+ #pop{width:calc(100vw - 16px)!important;max-width:none!important;max-height:calc(100dvh - 24px)}
+ .pbody{padding:12px!important}.phd{padding:12px 14px!important}.pfoot{padding:10px 12px!important;flex-wrap:wrap}
+ .pfoot.two{display:grid!important;grid-template-columns:1fr;gap:8px}.pfoot.two>*{width:100%}
+ .tbl table{min-width:0;font-size:14px}.tbl th,.tbl td{padding:8px 6px}
+ #pop .tbl{margin:8px 0 0;padding:0}#pop .tbl table{table-layout:fixed}
+ #pop .tbl th:nth-child(2),#pop .tbl td.u{display:none}#pop .tbl .tag{display:none}
+ #pop .tbl td:first-child{white-space:normal;font-size:13px;line-height:1.3;width:38%}#pop .tbl th:first-child{width:38%}
+ #pop .tbl th small{font-size:10px}#pop .tbl td.n{font-size:14px}
+ #pop .phd h2{font-size:17px}#pop .phd h2+*{font-size:12px}
+ .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px)}
+}
 </style>
 </head>
 <body>

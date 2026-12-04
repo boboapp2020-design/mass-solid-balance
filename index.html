@@ -522,6 +522,23 @@ body.ro .sh .go,body.ro .pfoot .cta,body.ro .nodata .cta{opacity:.45;filter:gray
 .rail .who{position:relative;z-index:3}
 
 #app .card.tchart{margin-top:18px}
+
+/* "not complete yet" popup */
+.pop:has(.missing){width:min(520px,calc(var(--vw,1vw)*94))}
+.phd.warn h2{display:flex;align-items:center;gap:10px}
+.wico{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--cta1),var(--cta2));color:#2B1700;font-family:'Kanit';font-size:22px;font-weight:700}
+.missing .msub{margin:4px 0 12px;color:var(--mute);font-size:15px}.missing .msub b{color:#C25E00;font-family:'Kanit';font-size:18px}
+.mlist2{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.mlist2 button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;border:2px solid #FFD29C;background:#FFF6EA;font:inherit;cursor:pointer;text-align:left}
+.mlist2 button:hover{border-color:#E57A00;background:#FFEFD9}
+.mlist2 .no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid #FFD29C;font-family:'Kanit';font-weight:600;color:#B85F00;flex:none}
+.mlist2 .t{flex:1;font-family:'Kanit';font-size:16px;font-weight:500;color:#251552}.mlist2 .u{font-size:13px;color:var(--faint)}
+.mlist2 .ico{width:18px;height:18px;color:#B85F00}
+.pfoot.two{display:flex;gap:10px}.pfoot.two .cta{flex:1.4}
+.pfoot .ghost{flex:1;min-height:52px;border-radius:999px;border:2px solid #D9D0EE;background:#fff;color:#3E2380;font-family:'Kanit';font-size:16px;cursor:pointer}
+.pfoot .ghost:hover{background:#F6F2FD}
+.row.need-hi{animation:needhi 1.8s ease-out}
+@keyframes needhi{0%,40%{box-shadow:0 0 0 4px rgba(229,122,0,.45);border-radius:14px}100%{box-shadow:0 0 0 0 rgba(229,122,0,0)}}
 </style>
 </head>
 <body>
@@ -933,7 +950,11 @@ document.addEventListener('click',async e=>{
   const sh=e.target.closest('[data-shift]');if(sh){st.shift=sh.dataset.shift;st.draft={};render();return}
   const mt=e.target.closest('[data-metric]');if(mt){st.metric=mt.dataset.metric;render();return}
   const rg=e.target.closest('[data-range]');if(rg){st.range=+rg.dataset.range;st.trend=null;render();return}
-  if(e.target.closest('#save')){const btn=$('#save');if(document.querySelector('.row.bad')){toast('มีช่องที่ไม่ใช่ตัวเลข แก้ก่อนบันทึก');document.querySelector('.row.bad input').focus();return}
+  if(e.target.closest('[data-fixmissing]')){const k=e.target.closest('[data-fixmissing]').dataset.fixmissing;$('#pop').close();const n=document.querySelector(`input[data-k="${k}"]`);if(n){n.scrollIntoView({block:'center',behavior:'smooth'});n.focus();n.closest('.row')?.classList.add('need-hi');setTimeout(()=>n.closest('.row')?.classList.remove('need-hi'),1800)}return}
+  const force=!!e.target.closest('[data-saveanyway]');if(force)$('#pop').close();
+  if(e.target.closest('#save')||force){const btn=$('#save');if(document.querySelector('.row.bad')){toast('มีช่องที่ไม่ใช่ตัวเลข แก้ก่อนบันทึก');document.querySelector('.row.bad input').focus();return}
+    if(!canEdit()){openLogin();return}
+    const miss=missingFields();if(miss.length&&!force){openMissing(miss);return}
     const label=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>กำลังบันทึก…';
     const vals={},day={};for(const k in st.draft)(k==='ccs'?day:vals)[k]=st.draft[k];
     if(!canEdit()){openLogin();return}const u=who()||{};const post=b=>apiPost(REMOTE?{action:'save',user:u.name,pin:u.pin,...b}:b);
@@ -942,6 +963,15 @@ document.addEventListener('click',async e=>{
       toast('บันทึกกะ '+st.shift+' แล้ว');st.trend=null;load()}catch(err){btn.disabled=false;btn.innerHTML=label;if(/PIN/.test(err.message)){sessionStorage.removeItem('msb_user');render()}toast('บันทึกไม่สำเร็จ ('+err.message+') ลองกดบันทึกอีกครั้ง')}
   }
 });
+// values still empty for this shift (typed draft first, then what is already saved)
+function missingFields(){const {s}=cur(),d=st.data,val=k=>k in st.draft?st.draft[k]:(k==='ccs'?d.daily.ccs:s.inp[k]);
+  return [...FIELDS.map(f=>({k:f.k,no:f.no,l:f.l,u:f.u})),{k:'ccs',no:9,l:'CCS คาดการณ์ประจำวัน',u:'%'}].filter(f=>val(f.k)==null)}
+function openMissing(miss){const dl=$('#pop');st.pop=null;const sc=st.shift;
+  dl.innerHTML=`<div class="phd warn"><h2><span class="wico" aria-hidden="true">!</span>ยังกรอกไม่ครบ · กะ ${sc}</h2><button class="x" data-close aria-label="ปิด">${ICO.x}</button></div>
+    <div class="pbody missing"><p class="msub">ยังขาดอีก <b>${miss.length}</b> ช่อง ค่าที่คำนวณ (Flow Syrup, Yield) จะยังไม่ออกจนกว่าจะกรอกครบ</p>
+      <ul class="mlist2">${miss.map(f=>`<li><button data-fixmissing="${f.k}"><span class="no">${f.no}</span><span class="t">${f.l}</span><span class="u">${f.u}</span>${tag('manual')}${ICO.arrow}</button></li>`).join('')}</ul></div>
+    <div class="pfoot two"><button class="ghost" data-saveanyway>บันทึกเท่าที่กรอก</button><button class="cta" data-fixmissing="${miss[0].k}">${ICO.pen}กลับไปกรอกให้ครบ</button></div>`;
+  if(!dl.open)dl.showModal()}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
   const t=e.target.value.trim().replace(/,/g,'');const rw=e.target.closest('.row');if(t!==''&&!isFinite(+t)){rw&&rw.classList.add('bad');e.target.setAttribute('aria-invalid','true');return}rw&&rw.classList.remove('bad');e.target.removeAttribute('aria-invalid');
   st.draft[k]=t===''?null:+t;const r=$('#results');if(r)r.innerHTML=resultsHtml();$('#hero').innerHTML=heroInput()});

@@ -507,6 +507,17 @@ body.ro .sh .go,body.ro .pfoot .cta,body.ro .nodata .cta{opacity:.45;filter:gray
 .date .dv small{font-size:11px}
 .date .dv b{font-size:18px}
 .date .tdy{padding:0 12px;border-radius:11px;font-size:14px}
+
+/* shift card: cane vs sugar of that same shift, side by side */
+.cmp{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cm{padding:8px 10px;border-radius:12px;background:#fff;border:1.5px solid color-mix(in srgb,var(--c) 22%,#fff);min-width:0}
+.cm span{display:block;font-size:13px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm b{display:block;font-family:'Kanit';font-size:24px;font-weight:600;line-height:1.15;color:#251552;white-space:nowrap}
+.cm.sug{background:color-mix(in srgb,var(--c) 10%,#fff);border-color:color-mix(in srgb,var(--c) 45%,#fff)}.cm.sug b{color:var(--cd)}
+.cm.sug.none b{color:#B4AFC6}
+.cm u{text-decoration:none;font-size:13px;color:var(--faint);margin-left:3px;font-weight:400}
+.sh .yl{position:relative;z-index:1;margin:8px 0 0;font-size:13px;color:var(--faint)}.sh .yl b{font-family:'Kanit';font-size:18px;color:var(--cd)}
+.sh .go{margin-top:10px}
 </style>
 </head>
 <body>
@@ -664,10 +675,10 @@ function heroDash(){const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d);
     const [dot,state]=!s.started?['','ยังไม่ถึงกะ']:sg==null?(s.closed?['wait','จบกะแล้ว · ยังไม่กรอกน้ำตาล']:['run','กำลังเดิน · ยังไม่กรอก']):['',''];
     return `<article class="sh ${s.code}" data-pop="shift:${s.code}" tabindex="0" role="button" aria-label="ดูรายละเอียดกะ ${s.code}">
       <div class="sh-hd"><b class="nm"><small>กะ</small><span class="L">${s.code}</span></b><span class="tm num">${s.name}</span></div>
-      ${sg==null?`<p class="state"><i class="dot ${dot}"></i>${state}</p>
-        ${s.started?`<div class="kv2 one"><div><span>อ้อยเข้าหีบแล้ว</span><b class="num">${fmt(cane,0)}<u>t</u></b></div></div><a class="go" href="#input" data-goinput="${s.code}">${ICO.pen}กรอกน้ำตาลกะ ${s.code}${ICO.arrow}</a>`:''}`
-      :`<div class="big num">${fmt(sg)}<u>ตัน</u></div><div class="lbl">น้ำตาลรวมกะ</div>
-        <div class="kv2"><div class="key"><span>Yield % CCS + Stock</span><b class="num">${fmt(c.f10,2)}<u>%</u></b></div><div><span>อ้อยเข้าหีบ</span><b class="num">${fmt(cane,0)}<u>t</u></b></div></div>`}
+      <p class="state"><i class="dot ${dot}"></i>${state||(s.closed?'จบกะแล้ว · กรอกแล้ว':'กำลังเดิน · กรอกแล้ว')}</p>
+      <div class="cmp"><div class="cm cane"><span>อ้อยเข้าหีบ</span><b class="num">${fmt(cane,0)}<u>t</u></b></div>
+        <div class="cm sug ${sg==null?'none':''}"><span>น้ำตาลกะนี้</span><b class="num">${fmt(sg,1)}<u>t</u></b></div></div>
+      ${sg!=null?`<p class="yl">Yield % CCS + Stock <b class="num">${fmt(c.f10,2)}</b> %</p>`:s.started?`<a class="go" href="#input" data-goinput="${s.code}">${ICO.pen}กรอกน้ำตาลกะ ${s.code}${ICO.arrow}</a>`:''}
       <span class="more">ดูรายละเอียด ${ICO.arrow}</span><span class="wm">${CANE}</span></article>`};
   const off=c=>`<article class="sh ${c} off" aria-label="กะ ${c} พักวันนี้"><div class="sh-hd"><b class="nm"><small>กะ</small><span class="L">${c}</span></b><span class="tm">พัก</span></div><p class="state">วันนี้ไม่มีกะ ${c}</p><p class="offnote">วันนี้ทำงาน ${per.length} กะ</p><span class="wm">${CANE}</span></article>`;
   const cols=`repeat(3,minmax(0,1fr)) minmax(0,1.15fr)`;

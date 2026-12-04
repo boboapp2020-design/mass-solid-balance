@@ -104,6 +104,14 @@ button,input{font:inherit;color:inherit}
 .sh.day dl>div:nth-child(odd){border-right:1px solid rgba(20,148,106,.18);padding-right:14px}
 .sh.day .canev dd{font-size:28px;font-weight:600}
 .sh.day .wm{width:130px;height:130px}
+.sh .abc{position:relative;z-index:1;width:100%;min-width:0;margin:14px 0 4px;border-collapse:separate;border-spacing:0 4px}
+.abc th{padding:4px 6px;text-align:center;font-family:'Kanit';font-size:17px;font-weight:600;border:0;border-radius:10px 10px 0 0}
+.abc th.A{color:var(--Ad)}.abc th.B{color:var(--Bd)}.abc th.C{color:var(--Cd)}.abc th.off{color:#B9B3CC;background:#F6F4FA;box-shadow:none}
+.abc td{padding:6px 8px;font-size:18px;font-weight:500;text-align:center;border:0}
+.abc td:first-child{text-align:left;font-size:14px;color:var(--faint);font-weight:400;padding-left:0;white-space:nowrap}.abc td u{text-decoration:none;font-size:12px;margin-left:4px}
+.abc td.off{color:#B9B3CC;font-size:13px;background:#F6F4FA}
+.abc tr td:nth-child(2){border-radius:10px 0 0 10px}.abc tr td:last-child{border-radius:0 10px 10px 0}
+.st.shA::before{background:var(--A)}.st.shB::before{background:var(--B)}.st.shC::before{background:var(--C)}
 
 /* ---------- table ---------- */
 .tbl{overflow-x:auto;margin:14px -8px 0;padding:0 8px}
@@ -427,7 +435,7 @@ button:active:not(:disabled){transform:scale(.98)}
 .ttable th .pL.sm{display:grid;margin:0 auto 4px}
 .ttable th small{font-size:12px}
 .ttable td.cA,.ttable td.cB,.ttable td.cC{border-left:3px solid #fff;border-right:3px solid #fff}
-.ttable th:last-child,.ttable td:last-child{text-align:right}
+.ttable table.tt th.C,.ttable table.tt td.cC{text-align:center}
 
 /* a shift with no crew today (2-shift days) stays in place, faded */
 .sh.off{background:#F4F2F8;border-color:#DCD7E6;border-top-color:color-mix(in srgb,var(--c) 35%,#DCD7E6);filter:saturate(.3);cursor:default;box-shadow:none}
@@ -637,6 +645,9 @@ const apiGet=(action,q)=>fetch(REMOTE?`${API_URL}?action=${action}&${q}`:`/api/$
 const apiPost=b=>fetch(REMOTE?API_URL:'/api/save',REMOTE?{method:'POST',body:JSON.stringify(b)}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 const who=()=>{try{return JSON.parse(sessionStorage.getItem('msb_user')||'null')}catch(e){return null}};
 const canEdit=()=>!REMOTE||!!who();
+// Cen_A / Cen_B / Cen_C edit only their own shift; HCEN and Admin edit every shift
+const ownShift=()=>{const u=who();const m=u&&/^Cen_([ABC])$/i.exec(u.name);return m?m[1].toUpperCase():null};
+const canEditShift=c=>canEdit()&&(!REMOTE||!ownShift()||ownShift()===c);
 async function load(quiet){
   try{
     const d=await apiGet('day','d='+st.day);if(d.error)throw new Error(d.error);
@@ -658,7 +669,7 @@ function setDay(d){const top=ictDay();if(d<START)d=START;if(d>top)d=top;st.day=d
 function tag(k){return `<span class="tag ${k}">${{mois:'MOIS',manual:'กรอก',calc:'คำนวณ'}[k]}</span>`}
 function row(no,l,s,kind,valHtml){return `<div class="row"><div class="no" aria-hidden="true">${no}</div><div class="lab"><div class="t">${l}${tag(kind)}</div>${s?`<small>${s}</small>`:''}</div><div>${valHtml}${kind==='manual'?'<div class="err">ใส่ได้เฉพาะตัวเลข เช่น 62.5</div>':''}</div></div>`}
 const ro=(v,u,d=1)=>`<div class="val"><b class="num ${v==null?'dash':''}">${fmt(v,d)}</b><u>${u}</u></div>`;
-const ed=(k,v,u,scope)=>`<label class="val edit"><input ${canEdit()?"":"disabled"} inputmode="decimal" aria-label="${LBL[k]||k}" data-k="${k}" data-scope="${scope}" value="${v??''}" placeholder="${canEdit()?"กรอก":"—"}"><u>${u}</u></label>`;
+const ed=(k,v,u,scope)=>{const ok=canEditShift(st.shift);return `<label class="val edit"><input ${ok?"":"disabled"} inputmode="decimal" aria-label="${LBL[k]||k}" data-k="${k}" data-scope="${scope}" value="${v??''}" placeholder="${ok?"กรอก":"—"}"><u>${u}</u></label>`};
 
 function cur(){const d=st.data,s=d.shifts.find(x=>x.code===st.shift);
   const inp={...s.inp};for(const k in st.draft)if(k!=='ccs')inp[k]=st.draft[k];
@@ -699,14 +710,15 @@ function heroDash(){const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d);
       <p class="state"><i class="dot ${dot}"></i>${state||(s.closed?'จบกะแล้ว · กรอกแล้ว':'กำลังเดิน · กรอกแล้ว')}</p>
       <div class="cmp"><div class="cm cane"><span>อ้อยเข้าหีบ</span><b class="num">${fmt(cane,0)}<u>t</u></b></div>
         <div class="cm sug ${sg==null?'none':''}"><span>น้ำตาลกะนี้</span><b class="num">${fmt(sg,1)}<u>t</u></b></div></div>
-      ${sg!=null?`<p class="yl">Yield % CCS + Stock <b class="num">${fmt(c.f10,2)}</b> %</p>`:s.started?`<a class="go" href="#input" data-goinput="${s.code}">${ICO.pen}กรอกน้ำตาลกะ ${s.code}${ICO.arrow}</a>`:''}
+      ${sg!=null?`<p class="yl">Yield % CCS + Stock <b class="num">${fmt(c.f10,2)}</b> %</p>`:s.started&&(!who()||canEditShift(s.code))?`<a class="go" href="#input" data-goinput="${s.code}">${ICO.pen}กรอกน้ำตาลกะ ${s.code}${ICO.arrow}</a>`:''}
       <span class="more">ดูรายละเอียด ${ICO.arrow}</span><span class="wm">${CANE}</span></article>`};
   const off=c=>`<article class="sh ${c} off" aria-label="กะ ${c} พักวันนี้"><div class="sh-hd"><b class="nm"><small>กะ</small><span class="L">${c}</span></b><span class="tm">พัก</span></div><p class="state">วันนี้ไม่มีกะ ${c}</p><p class="offnote">วันนี้ทำงาน ${per.length} กะ</p><span class="wm">${CANE}</span></article>`;
   const cols=`repeat(3,minmax(0,1fr)) minmax(0,1.15fr)`;
   return `<div class="shs" style="grid-template-columns:${cols}">${'ABC'.split('').map(c=>{const x=per.find(p=>p.s.code===c);return x?card(x):off(c)}).join('')}
-    <article class="sh day" data-pop="table" tabindex="0" role="button" aria-label="ดูทุกรายการของวัน"><div class="sh-hd"><b class="nm day"><span class="L">รวมวัน</span></b><span class="tm">${per.length} กะ</span></div>
-      ${D.sugar==null?'<p class="state">ยังไม่มีกะที่กรอกน้ำตาล</p>':`<div class="big num">${fmt(D.sugar)}<u>ตัน</u></div><div class="lbl">น้ำตาลรวมวัน</div>`}
-      <div class="kv2"><div class="key"><span>Yield % CCS + Stock</span><b class="num">${fmt(D.f10,2)}<u>%</u></b></div><div><span>อ้อยรวมวัน</span><b class="num">${fmt(D.cane,0)}<u>t</u></b></div></div>
+    <article class="sh day" data-pop="table" tabindex="0" role="button" aria-label="ตารางเทียบรายกะ"><div class="sh-hd"><b class="nm day"><span class="L">เทียบรายกะ</span></b><span class="tm">${per.length} กะ</span></div>
+      <table class="abc"><thead><tr><th></th>${'ABC'.split('').map(c=>`<th class="${c}${per.some(p=>p.s.code===c)?'':' off'}">${c}</th>`).join('')}</tr></thead><tbody>
+      ${[['น้ำตาล','t',x=>x.s.inp.sugar_shift,1],['อ้อย','t',x=>x.s.mois.cane_t,0],['Yield','%',x=>x.s.inp.sugar_shift==null?null:x.c.f10,2]].map(([l,u,g,dp])=>`<tr><td>${l}<u>${u}</u></td>${'ABC'.split('').map(c=>{const x=per.find(p=>p.s.code===c);return x?`<td class="num c${c}">${fmt(g(x),dp)}</td>`:`<td class="off">พัก</td>`}).join('')}</tr>`).join('')}
+      </tbody></table>
       <span class="more">ดูทุกรายการ ${ICO.arrow}</span><span class="wm">${CUBE}</span></article></div>`;
 }
 function viewInput(){
@@ -718,7 +730,7 @@ function viewInput(){
       ${row(0,'อ้อยรวม','รวมทั้งกะ','mois',ro(m.cane_t,'t'))}
       ${row(1,'Flow Mixed Juice',`ค่าเฉลี่ยกะ · FAF1-DCS-EVFIC-A006${m.mj_n?' · '+m.mj_n+' จุด':''}`,'mois',ro(m.mj_avg,'m³/h'))}
     </section>
-    <section class="card fill"><h2>${ICO.pen}กรอกข้อมูลกะ ${s.code}<span class="need">ต้องกรอก</span></h2><p class="sub">${canEdit()?"ค่าที่ยังไม่มีในระบบ · พิมพ์ตัวเลขในช่องสีส้ม":"ดูได้อย่างเดียว · เข้าสู่ระบบเพื่อกรอก"}</p>
+    <section class="card fill"><h2>${ICO.pen}กรอกข้อมูลกะ ${s.code}<span class="need">ต้องกรอก</span></h2><p class="sub">${canEditShift(s.code)?"ค่าที่ยังไม่มีในระบบ · พิมพ์ตัวเลขในช่องสีส้ม":canEdit()?`ดูได้อย่างเดียว · ${who().name} กรอกได้เฉพาะกะ ${ownShift()}`:"ดูได้อย่างเดียว · เข้าสู่ระบบเพื่อกรอก"}</p>
       ${FIELDS.map(f=>row(f.no,f.l,f.s,'manual',ed(f.k,s.inp[f.k],f.u,'S'))).join('')}
     </section>
     <section class="card fill"><h2>${ICO.cal}ประจำวัน<span class="need">ต้องกรอก</span></h2><p class="sub">ใช้ร่วมกันทุกกะของวันนี้</p>
@@ -727,7 +739,7 @@ function viewInput(){
   </div>
   <div class="stack">
     <section class="card out"><div id="results">${resultsHtml()}</div>
-      ${canEdit()?`<button class="save" id="save" ${s.started?'':'disabled'}>บันทึกกะ ${s.code}</button>`:`<button class="save" data-login>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</button>`}
+      ${canEditShift(s.code)?`<button class="save" id="save" ${s.started?'':'disabled'}>บันทึกกะ ${s.code}</button>`:canEdit()?`<button class="save" data-shift="${ownShift()}">${ICO.lock}กรอกได้เฉพาะกะ ${ownShift()} · ไปกะ ${ownShift()}</button>`:`<button class="save" data-login>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</button>`}
       <p class="note">${s.saved_at?'บันทึกล่าสุด '+new Date(s.saved_at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'ยังไม่เคยบันทึก'}${s.saved_by?' · โดย '+s.saved_by:''}${REMOTE?'':' · เก็บในเครื่องนี้ (data/msb.sqlite3)'}</p>
     </section>
     <section class="card"><h2>สัญลักษณ์</h2><div class="legend">
@@ -750,9 +762,9 @@ function rowsDef(d,D,ccs){return [ // label, unit, kind, per-shift getter, daily
     ['10 Yield % CCS + Stock','%','calc',x=>x.c.f10,D.f10,2,1]]}
 function tableHtml(){
   const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d),per=d.shifts.map(s=>({s,c:calc(s,ccs,K)})),R=rowsDef(d,D,ccs);
-  return `<div class="tbl"><table><thead><tr><th>รายการ</th><th>หน่วย</th>${d.shifts.map(s=>`<th class="${s.code}"><span class="sw" style="background:${SC[s.code]}"></span>กะ ${s.code}<small class="num">${s.name}</small></th>`).join('')}<th class="day">รวมวัน</th></tr></thead>
-      <tbody>${R.map(r=>`<tr class="${r[6]?'strong':''}"><td>${r[0]}${tag(r[2])}</td><td class="u">${r[1]}</td>${per.map(x=>`<td class="n num c${x.s.code}">${fmt(r[3](x),r[5])}</td>`).join('')}<td class="n day num">${fmt(r[4],r[5])}</td></tr>`).join('')}</tbody></table></div>
-      <p class="cap">“—” = ยังไม่มีข้อมูล · รวมวัน: อ้อย/น้ำตาลรวมกะ = ผลรวม · Stock = ค่ากะล่าสุดที่กรอก · ค่าเฉลี่ย = ถ่วงตามชั่วโมง · ⑧ รวมวันใช้อ้อยเฉพาะกะที่กรอกน้ำตาลแล้ว</p>`;
+  return `<div class="tbl"><table><thead><tr><th>รายการ</th><th>หน่วย</th>${d.shifts.map(s=>`<th class="${s.code}"><span class="sw" style="background:${SC[s.code]}"></span>กะ ${s.code}<small class="num">${s.name}</small></th>`).join('')}</tr></thead>
+      <tbody>${R.map(r=>`<tr class="${r[6]?'strong':''}"><td>${r[0]}${tag(r[2])}</td><td class="u">${r[1]}</td>${per.map(x=>`<td class="n num c${x.s.code}">${fmt(r[3](x),r[5])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      <p class="cap">“—” = ยังไม่มีข้อมูล · แสดงแยกรายกะ ไม่รวมและไม่เฉลี่ยข้ามกะ</p>`;
 }
 function shiftPopHtml(code){
   const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d),s=d.shifts.find(x=>x.code===code),x={s,c:calc(s,ccs,K)},R=rowsDef(d,D,ccs);
@@ -838,7 +850,7 @@ function drawChart(){const b=$('#chart');if(!b)return;if(!st.trend){b.innerHTML=
 
 
 // ---------- history page ----------
-function trendRows(){return (st.trend||[]).map(d=>{const D=daily(d),per={};d.shifts.forEach(s=>{per[s.code]={sg:s.inp.sugar_shift,y:calc(s,d.daily.ccs,d.cfg).f10,started:s.started}});return {day:d.day,n:d.shifts.length,per,D}})}
+function trendRows(){return (st.trend||[]).map(d=>{const D=daily(d),per={};d.shifts.forEach(s=>{per[s.code]={sg:s.inp.sugar_shift,cane:s.mois.cane_t,y:calc(s,d.daily.ccs,d.cfg).f10,started:s.started}});return {day:d.day,n:d.shifts.length,per,D}})}
 function heroTrend(){
   const R=trendRows(),sum=a=>a.reduce((x,y)=>x+y,0);
   const sg=R.map(r=>r.D.sugar).filter(v=>v!=null),cn=R.map(r=>r.D.cane).filter(v=>v!=null),yl=R.map(r=>r.D.f10).filter(v=>v!=null);
@@ -846,30 +858,28 @@ function heroTrend(){
   const tile=(cls,k,v,u,s)=>`<div class="st ${cls}"><div class="k">${k}</div><div class="v num">${v}<u>${u}</u></div><div class="s">${s}</div></div>`;
   const seg=`<div class="tctl"><div class="seg">${[7,14,30].map(n=>`<button data-range="${n}" class="${st.range===n?'on':''}">${n} วัน</button>`).join('')}</div></div>`;
   if(!st.trend)return seg+'<div class="flow tflow"><div class="st"><div class="k">กำลังโหลด…</div></div></div>';
+  const sh=c=>{const v=R.map(r=>r.per[c]).filter(x=>x&&x.sg!=null),yy=v.map(x=>x.y).filter(y=>y!=null);return tile('sh'+c,`น้ำตาลกะ ${c}`,v.length?fmt(sum(v.map(x=>x.sg))):'—','ตัน',v.length?`${v.length} วัน · Yield เฉลี่ย ${yy.length?fmt(sum(yy)/yy.length,2):'—'} %`:'ยังไม่มีข้อมูล')};
   return seg+`<div class="flow tflow">
-    ${tile('sug','น้ำตาลรวม',sg.length?fmt(sum(sg)):'—','ตัน',`${sg.length} วันที่มีข้อมูล`)}
-    ${tile('cane','อ้อยรวม',cn.length?fmt(sum(cn),0):'—','t','จาก MOIS')}
-    ${tile('syr','Yield % CCS + Stock เฉลี่ย',yl.length?fmt(sum(yl)/yl.length,2):'—','%','เฉลี่ยรายวัน')}
+    ${'ABC'.split('').map(sh).join('')}
     ${tile('cj','วันที่กรอกครบทุกกะ',full,`/ ${R.length} วัน`,'นับเฉพาะกะที่เริ่มแล้ว')}</div>`;
 }
 function viewTrend(){
   const R=trendRows().slice().reverse();
-  const cell=(x,c)=>!x?`<td class="n na c${c}">ไม่มีกะ</td>`:!x.started?`<td class="n na c${c}">ยังไม่ถึง</td>`:x.sg==null?`<td class="n miss c${c}">ยังไม่กรอก</td>`:`<td class="n c${c}"><b class="num">${fmt(x.sg)}</b><small class="num">${fmt(x.y,2)} %</small></td>`;
+  const cell=(x,c)=>!x?`<td class="n na c${c}">ไม่มีกะ</td>`:!x.started?`<td class="n na c${c}">ยังไม่ถึง</td>`:x.sg==null?`<td class="n miss c${c}">ยังไม่กรอก</td>`:`<td class="n c${c}"><b class="num">${fmt(x.sg)}</b><small class="num">${fmt(x.y,2)} % · อ้อย ${fmt(x.cane,0)} t</small></td>`;
   return `<section class="card tchart"><div class="ctl"><h2>${ICO.chart}กราฟรายกะ</h2><span class="sp"></span>
       <div class="seg">${[['sugar','น้ำตาล (t)'],['f10','Yield % CCS']].map(([k,l])=>`<button data-metric="${k}" class="${st.metric===k?'on':''}">${l}</button>`).join('')}</div></div>
       <div class="lg">${'ABC'.split('').map(c=>`<span><i style="background:${SC[c]}"></i>กะ ${c}</span>`).join('')}</div>
       <div id="chart" class="chartbox"><div class="empty">กำลังโหลด…</div></div></section>
-    <section class="card ttable"><h2>${ICO.layers}รายวัน<span class="sp2"></span><small>น้ำตาล (ตัน) · Yield % CCS + Stock</small></h2>
-      <div class="tbl"><table class="tt"><colgroup><col style="width:15%"><col style="width:19%"><col style="width:19%"><col style="width:19%"><col style="width:16%"><col style="width:12%"></colgroup><thead><tr><th class="l">วันผลิต</th>${'ABC'.split('').map(c=>`<th class="${c}"><span class="pL sm" style="background:${SC[c]}">${c}</span><small>กะ ${c}</small></th>`).join('')}<th class="day">รวมวัน</th><th>อ้อยรวม</th></tr></thead>
-      <tbody>${R.length?R.map(r=>`<tr data-goday="${r.day}" tabindex="0"><td class="l"><b>${thShort(r.day)}</b><small>${r.n} กะ</small></td>${'ABC'.split('').map(c=>cell(r.per[c],c)).join('')}
-        <td class="n day">${r.D.sugar==null?'<span class="na">—</span>':`<b class="num">${fmt(r.D.sugar)}</b><small class="num">${fmt(r.D.f10,2)} %</small>`}</td><td class="n num">${fmt(r.D.cane,0)}</td></tr>`).join(''):'<tr><td colspan="6" class="na">กำลังโหลด…</td></tr>'}</tbody></table></div></section>`;
+    <section class="card ttable"><h2>${ICO.layers}รายวัน<span class="sp2"></span><small>น้ำตาล (ตัน) · Yield % CCS + Stock · อ้อย แยกรายกะ</small></h2>
+      <div class="tbl"><table class="tt"><colgroup><col style="width:16%"><col style="width:28%"><col style="width:28%"><col style="width:28%"></colgroup><thead><tr><th class="l">วันผลิต</th>${'ABC'.split('').map(c=>`<th class="${c}"><span class="pL sm" style="background:${SC[c]}">${c}</span><small>กะ ${c}</small></th>`).join('')}</tr></thead>
+      <tbody>${R.length?R.map(r=>`<tr data-goday="${r.day}" tabindex="0"><td class="l"><b>${thShort(r.day)}</b><small>${r.n} กะ</small></td>${'ABC'.split('').map(c=>cell(r.per[c],c)).join('')}</tr>`).join(''):'<tr><td colspan="4" class="na">กำลังโหลด…</td></tr>'}</tbody></table></div></section>`;
 }
 
 // ---------- sign-in (4 editors, name + PIN; viewers need nothing) ----------
 // the input page is for signed-in editors only (online); viewers are asked to sign in first
 function goInput(code){const dl=$('#pop');
   if(!canEdit()){st.after={shift:code||null};openLogin();return}
-  if(dl.open)dl.close();st.view='input';if(code)st.shift=code;st.draft={};location.hash='input';render();window.scrollTo(0,0)}
+  if(dl.open)dl.close();st.view='input';code=code||(ownShift()&&st.data&&st.data.shifts.some(x=>x.code===ownShift())?ownShift():null);if(code)st.shift=code;st.draft={};location.hash='input';render();window.scrollTo(0,0)}
 function whoHtml(){if(!REMOTE)return '';const u=who();
   return u?`<div class="whoin">${ICO.pen}<span>กำลังกรอกในชื่อ<b>${u.name}</b></span><button data-chpin>เปลี่ยนรหัส</button><button data-logout>ออก</button></div>`:`<button class="whobtn" data-login>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</button>`}
 async function openLogin(){const dl=$('#pop');st.pop=null;
@@ -954,6 +964,7 @@ document.addEventListener('click',async e=>{
   const force=!!e.target.closest('[data-saveanyway]');if(force)$('#pop').close();
   if(e.target.closest('#save')||force){const btn=$('#save');if(document.querySelector('.row.bad')){toast('มีช่องที่ไม่ใช่ตัวเลข แก้ก่อนบันทึก');document.querySelector('.row.bad input').focus();return}
     if(!canEdit()){openLogin();return}
+    if(!canEditShift(st.shift)){toast(`${who().name} กรอกได้เฉพาะกะ ${ownShift()}`);return}
     const miss=missingFields();if(miss.length&&!force){openMissing(miss);return}
     const label=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>กำลังบันทึก…';
     const vals={},day={};for(const k in st.draft)(k==='ccs'?day:vals)[k]=st.draft[k];

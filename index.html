@@ -645,8 +645,8 @@ const apiGet=(action,q)=>fetch(REMOTE?`${API_URL}?action=${action}&${q}`:`/api/$
 const apiPost=b=>fetch(REMOTE?API_URL:'/api/save',REMOTE?{method:'POST',body:JSON.stringify(b)}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
 const who=()=>{try{return JSON.parse(sessionStorage.getItem('msb_user')||'null')}catch(e){return null}};
 const canEdit=()=>!REMOTE||!!who();
-// Cen_A / Cen_B / Cen_C edit only their own shift; HCEN and Admin edit every shift
-const ownShift=()=>{const u=who();const m=u&&/^Cen_([ABC])$/i.exec(u.name);return m?m[1].toUpperCase():null};
+// Vac_A / Vac_B / Vac_C edit only their own shift; HCEN and Admin edit every shift
+const ownShift=()=>{const u=who();const m=u&&/^(?:Vac|Cen)_([ABC])$/i.exec(u.name);return m?m[1].toUpperCase():null};
 const canEditShift=c=>canEdit()&&(!REMOTE||!ownShift()||ownShift()===c);
 async function load(quiet){
   try{

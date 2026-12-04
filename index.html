@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mass Solid Balance · Mitr Lao Sugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Anuphan:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* v3 — friendly premium: purple brand rail, one soft colour per shift, white rounded cards. */
+:root{
+ --ink:#1F1A33;--mute:#4F4A66;--faint:#6E6987;--line:#ECE8F4;--bg:#F6F4FB;
+ --brand1:#3E2380;--brand2:#6A3FB5;
+ --A:#E57A00;--Ad:#B85F00;--Abg:#FFF6EA;--Abd:#FFD29C;--Atint:#FFF3E2;
+ --B:#9548DD;--Bd:#7330B5;--Bbg:#F8F1FF;--Bbd:#DDBEFB;--Btint:#F4EAFF;
+ --C:#2F6FE4;--Cd:#1F55B8;--Cbg:#EEF4FF;--Cbd:#B8CFF8;--Ctint:#E9F0FF;
+ --T:#14946A;--Td:#0E7553;--Tbg:#EEFAF4;--Tbd:#A9E2C6;
+ --cta1:#FFC94D;--cta2:#FF9F1C;
+ --shadow:0 1px 2px rgba(40,20,90,.04),0 12px 32px -16px rgba(40,20,90,.18);
+ --r:22px}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;min-height:100dvh;color:var(--ink);background:var(--bg);font:16px/1.55 'Anuphan','Leelawadee UI',system-ui,sans-serif}
+h1,h2,h3,.k,.nav a,.sh b,.big,button,.tagline{font-family:'Kanit','Anuphan',sans-serif}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #8E5BE0;outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.ico{width:18px;height:18px;flex:none}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--brand1);color:#fff;padding:8px 14px;border-radius:8px}.skip:focus{left:12px}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:260px 1fr;min-height:100dvh}
+.rail{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:26px 18px 0;color:#fff;overflow:hidden;
+ background:linear-gradient(175deg,var(--brand1) 0%,#55309F 55%,var(--brand2) 100%)}
+.brand{display:flex;align-items:center;gap:12px;padding:0 6px 26px}
+.brand .mk{width:50px;height:50px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#E9E1FF);box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.brand b{display:block;font-family:'Kanit';font-weight:600;font-size:21px;line-height:1.05;letter-spacing:.3px}
+.brand small{display:block;font-size:13px;color:#DCD0F7;margin-top:4px}
+.nav{display:grid;gap:6px}
+.nav a{display:flex;align-items:center;gap:14px;min-height:52px;padding:0 18px;border-radius:14px;color:#F1EBFF;font-size:17px;font-weight:500;text-decoration:none;cursor:pointer;transition:background .15s}
+.nav a:hover{background:rgba(255,255,255,.1)}
+.nav a.on{background:linear-gradient(90deg,#FF9F1C,#FFB547);color:#2B1700;box-shadow:0 8px 20px -8px rgba(255,159,28,.8)}
+.nav .ico{width:22px;height:22px}
+.rail .moi{margin:22px 6px 0;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);font-size:13px;color:#EDE6FF;display:flex;gap:10px;align-items:center}
+.rail .moi i{width:9px;height:9px;border-radius:50%;background:#4BE08F;box-shadow:0 0 0 4px rgba(75,224,143,.2);flex:none}
+.rail .moi.off i{background:#FF6B57;box-shadow:0 0 0 4px rgba(255,107,87,.2)}
+.rail .art{margin-top:auto;margin-left:-18px;margin-right:-18px;height:300px;pointer-events:none}
+.rail .art svg{display:block;width:100%;height:100%}
+
+.page{min-width:0;padding:0 32px 48px}
+.head{position:relative;display:flex;align-items:center;gap:18px;min-height:112px;padding:18px 0}
+.head .title{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.head .title .ti{width:46px;height:46px;flex:none;color:var(--brand1)}
+.head h1{margin:0;font-size:32px;font-weight:600;line-height:1.15;color:#251552}
+.head .lead{margin:4px 0 0;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:16px}
+.head .sky{position:absolute;right:300px;bottom:0;width:440px;height:112px;pointer-events:none;opacity:.95}
+.head .sp{flex:1}
+.date{position:relative;z-index:1;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:99px;background:#fff;box-shadow:var(--shadow)}
+.date span{font-size:13px;color:var(--faint);white-space:nowrap}
+.date input{border:0;background:transparent;font-weight:600;outline:0;min-height:40px;font-family:'Kanit'}
+.date button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:#F3EFFB;color:var(--brand1);cursor:pointer}
+.date button:hover{background:#E8E0F8}
+
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);padding:22px 24px 16px}
+.card h2{margin:0;display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;color:#251552}
+.card h2 .ico{width:26px;height:26px;color:var(--brand1)}
+.card .sub{margin:2px 0 10px;font-size:14px;color:var(--faint)}
+.grid2.one{grid-template-columns:1fr}.grid2.one #trend svg{max-height:300px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,1fr);gap:22px;align-items:start;margin-top:22px}
+.cols{display:grid;grid-template-columns:1fr 420px;gap:22px;align-items:start;margin-top:22px}
+.stack{display:grid;gap:22px}
+.empty{padding:36px 16px;text-align:center;color:var(--faint)}
+
+/* ---------- shift cards ---------- */
+.shs{display:grid;gap:20px}
+.sh{--c:var(--A);--cd:var(--Ad);--cbg:var(--Abg);--cbd:var(--Abd);position:relative;min-height:214px;padding:20px 22px;border-radius:var(--r);
+ border:2px solid var(--cbd);background:linear-gradient(165deg,var(--cbg) 0%,#fff 75%);box-shadow:var(--shadow);overflow:hidden}
+.sh.B{--c:var(--B);--cd:var(--Bd);--cbg:var(--Bbg);--cbd:var(--Bbd)}
+.sh.C{--c:var(--C);--cd:var(--Cd);--cbg:var(--Cbg);--cbd:var(--Cbd)}
+.sh.day{--c:var(--T);--cd:var(--Td);--cbg:var(--Tbg);--cbd:var(--Tbd)}
+.sh-hd{display:flex;align-items:center;gap:12px}
+.sh-hd .ic{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;color:#fff;
+ background:linear-gradient(150deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 8px 16px -8px var(--c)}
+.sh-hd .ic svg{width:26px;height:26px}
+.sh-hd b{font-size:26px;font-weight:600;color:var(--cd);line-height:1;white-space:nowrap}
+.sh-hd{flex-wrap:wrap;row-gap:8px}.sh-hd .tm{margin-left:auto;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.8);font-family:'Kanit';font-size:15px;color:var(--ink);white-space:nowrap}
+.state{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:16px;font-weight:500}
+.dot{width:11px;height:11px;border-radius:50%;flex:none;background:#B9B3CC}
+.dot.run{background:#1DB45A;box-shadow:0 0 0 4px rgba(29,180,90,.16)}
+.dot.wait{background:#F0A21A;box-shadow:0 0 0 4px rgba(240,162,26,.16)}
+.dot.no{background:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.14)}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:48px;padding:0 20px;border-radius:99px;background:#E6F6E9;color:#183A22;font-family:'Kanit';font-weight:500;font-size:17px;text-decoration:none;position:relative;z-index:1}
+.go:hover{background:#D5F0DA}
+.sh .big{margin:12px 0 0;font-size:44px;font-weight:600;line-height:1;color:#251552;position:relative;z-index:1}
+.sh .big u{text-decoration:none;font-size:17px;font-weight:500;color:var(--faint);margin-left:6px}
+.sh .cap2{font-size:14px;color:var(--faint);margin-top:4px}
+.meter{height:9px;margin:14px 0 0;border-radius:99px;background:rgba(40,20,90,.07);overflow:hidden;position:relative;z-index:1}
+.meter i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#fff),var(--c))}
+.sh dl{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:16px 0 0}
+.sh dt{font-size:13px;line-height:1.3;color:var(--faint)}
+.sh dd{margin:0;font-family:'Kanit';font-size:20px;font-weight:500}.sh dd u{text-decoration:none;font-size:13px;color:var(--faint);margin-left:3px}
+.sh .wm{position:absolute;right:-14px;bottom:-16px;width:110px;height:110px;color:var(--c);opacity:.10;pointer-events:none}
+.sh.day dl{grid-template-columns:1fr 1fr;column-gap:28px}
+.sh.day dl>div:nth-child(odd){border-right:1px solid rgba(20,148,106,.18);padding-right:14px}
+.sh.day .canev dd{font-size:28px;font-weight:600}
+.sh.day .wm{width:130px;height:130px}
+
+/* ---------- table ---------- */
+.tbl{overflow-x:auto;margin:14px -8px 0;padding:0 8px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:560px}
+th{padding:12px 12px 10px;font-size:14px;font-weight:500;color:var(--faint);text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+th:first-child,th:nth-child(2){text-align:left}
+th.A,th.B,th.C{color:var(--ink);font-family:'Kanit';font-weight:500;text-align:center;border-radius:14px 14px 0 0}
+th.A{background:var(--Atint);box-shadow:inset 0 3px 0 var(--A)}th.B{background:var(--Btint);box-shadow:inset 0 3px 0 var(--B)}th.C{background:var(--Ctint);box-shadow:inset 0 3px 0 var(--C)}
+th .sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+th small{display:block;font-family:'Anuphan';font-size:13px;color:var(--mute)}
+th.day{color:#B85F00;font-family:'Kanit';font-weight:600;font-size:16px}
+td{padding:11px 12px;font-size:16px;text-align:right;border-bottom:1px solid #F2EFF8}
+td:first-child{text-align:left;white-space:nowrap}td:first-child .tag{margin-left:10px}
+td.u{text-align:left;color:var(--faint);font-size:14px}
+td.cA{background:var(--Atint)}td.cB{background:var(--Btint)}td.cC{background:var(--Ctint)}
+td.day{font-weight:600}
+tr.strong td{font-weight:600}tr.strong td.day{color:#B85F00}
+tbody tr:hover td{background-image:linear-gradient(rgba(106,63,181,.04),rgba(106,63,181,.04))}
+.cap{margin:10px 0 6px;font-size:13px;color:var(--faint)}
+.tag{display:inline-block;font-family:'Kanit';font-size:13px;font-weight:500;padding:1px 10px;border-radius:99px;vertical-align:1px}
+.tag.mois{background:#E4EDFF;color:#2350B8}.tag.manual{background:#FFEBD2;color:#A04F00}.tag.calc{background:#F1E5FF;color:#6A2CB0}
+
+/* ---------- chart ---------- */
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ctl h2{white-space:nowrap}
+.seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#F4F1FA}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:11px;background:transparent;color:var(--mute);font-size:16px;font-weight:500;cursor:pointer}
+.seg button.on{background:linear-gradient(90deg,#FF9F1C,#FFB547);color:#2B1700;box-shadow:0 6px 14px -8px rgba(255,159,28,.9)}
+.lg{display:flex;gap:18px;margin:14px 0 4px;font-size:14px;color:var(--mute)}.lg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+svg text{font-family:'Anuphan',sans-serif}
+.nodata{margin-top:12px;padding:22px 16px;border-radius:18px;background:#F3EFFB;text-align:center}
+.nodata .t{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'Kanit';font-size:18px;font-weight:500;color:#251552}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:14px;min-height:50px;padding:0 28px;border-radius:99px;border:0;cursor:pointer;
+ background:linear-gradient(90deg,var(--cta1),var(--cta2));color:#2B1700;font-family:'Kanit';font-size:17px;font-weight:500;text-decoration:none;box-shadow:0 10px 22px -12px rgba(255,159,28,.9)}
+
+/* ---------- input page ---------- */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:18px}
+.st{position:relative;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:16px 18px;overflow:hidden}
+.st::before{content:'';position:absolute;left:0;right:0;top:0;height:4px}
+.st.cane::before{background:#3E9E4A}.st.mj::before{background:#8DB43C}.st.cj::before{background:#2FA3C9}.st.syr::before{background:#E5940C}.st.sug::before{background:#9548DD}
+.st .k{font-size:15px;color:var(--mute);font-weight:500}
+.st .v{margin-top:4px;font-family:'Kanit';font-size:28px;font-weight:500;line-height:1.15}.st .v u{text-decoration:none;font-size:14px;color:var(--faint);margin-left:4px}
+.st .s{font-size:13px;color:var(--faint)}
+.st .src{position:absolute;top:14px;right:12px}
+.shifts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.shift{--c:var(--A);--cbg:var(--Abg);--cbd:var(--Abd);display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 18px;border-radius:18px;
+ background:#fff;border:2px solid var(--cbd);box-shadow:var(--shadow);text-align:left;cursor:pointer}
+.shift[data-shift=B]{--c:var(--B);--cbg:var(--Bbg);--cbd:var(--Bbd)}.shift[data-shift=C]{--c:var(--C);--cbg:var(--Cbg);--cbd:var(--Cbd)}
+.shift::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--c)}
+.shift b{display:block;font-size:18px;font-weight:600}.shift small{display:block;font-size:13px;color:var(--faint)}
+.shift.on{background:var(--cbg);border-color:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),var(--shadow)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:500;padding:2px 10px;border-radius:99px;background:#FFEBD2;color:#A04F00;white-space:nowrap}
+.chip.ok{background:#E3F5E8;color:#1B6B3A}.chip.wait{background:#F1EEF7;color:var(--faint)}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-top:1px solid #F2EFF8}
+.card .sub+.row{border-top:0}
+.no{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:#F3EFFB;color:var(--brand1);font-family:'Kanit';font-size:14px;font-weight:500}
+.lab{flex:1;min-width:0}.lab .t{display:flex;align-items:center;gap:8px;font-weight:500}.lab small{display:block;font-size:13px;color:var(--faint)}
+.val{width:180px;height:48px;flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 14px;border-radius:14px;background:#F6F4FB}
+.val b{font-family:'Kanit';font-size:19px;font-weight:500}.val u{text-decoration:none;font-size:13px;color:var(--faint);min-width:30px}
+.val.edit{background:#fff;border:2px solid #E3DDF0}
+.val.edit:focus-within{border-color:#8E5BE0;box-shadow:0 0 0 4px rgba(142,91,224,.15)}
+.val input{width:100%;border:0;outline:0;background:transparent;text-align:right;font-family:'Kanit';font-size:19px;font-weight:500}
+.val input::placeholder{color:#BDB6D0;font-weight:400}
+.dash{color:var(--faint)}
+.err{display:none;margin-top:4px;font-size:13px;color:#C0341D;text-align:right}
+.row.bad .err{display:block}.row.bad .val.edit{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.12)}
+.res{margin-bottom:12px;padding:14px 16px;border-radius:16px;background:#F6F4FB}
+.res.ccs{background:linear-gradient(160deg,#FFF6E4,#FFEBC9)}
+.res .top{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);font-weight:500}
+.res .v{display:flex;align-items:baseline;gap:6px;margin:4px 0 2px}
+.res .v b{font-family:'Kanit';font-size:30px;font-weight:600}.res.ccs .v b{font-size:38px;color:#9A4C00}
+.res .v u{text-decoration:none;color:var(--faint)}
+.res .f{font-size:13px;color:var(--faint)}
+.save{width:100%;min-height:54px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:99px;
+ background:linear-gradient(90deg,var(--cta1),var(--cta2));color:#2B1700;font-size:18px;font-weight:500;cursor:pointer;box-shadow:0 10px 22px -12px rgba(255,159,28,.9)}
+.save:disabled{opacity:.45;cursor:default;box-shadow:none}
+.save .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(43,23,0,.25);border-top-color:#2B1700;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.note{margin:10px 0 8px;font-size:13px;color:var(--faint)}
+.legend{display:grid;gap:10px;padding:10px 0 8px}.legend div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.retry{margin-top:12px}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:#251552;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+button:active:not(:disabled){transform:scale(.98)}
+
+@media (max-width:1280px){.head .sky{display:none}}
+@media (max-width:1180px){.grid2,.cols{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:900px){
+ .shell{grid-template-columns:1fr}
+ .rail{position:sticky;z-index:20;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 14px}
+ .brand{padding:0}.brand .mk{width:40px;height:40px}.brand b{font-size:16px}.brand small{display:none}
+ .nav{display:flex;margin-left:auto}.nav a{min-height:44px;padding:0 14px;font-size:15px}.nav a span{display:none}
+ .rail .moi,.rail .art{display:none}
+ .page{padding:0 16px 40px}.head{flex-wrap:wrap;min-height:0}.head h1{font-size:24px}.head .sp{display:none}
+ .shs{grid-template-columns:1fr!important}.flow{grid-template-columns:1fr 1fr}.st.sug{grid-column:1/-1}.val{width:140px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* generated art: cane sways in the wind, sugar sparkles drift up */
+.rail .art{position:relative;height:340px}
+.rail .art .glow{position:absolute;left:10%;right:-10%;bottom:-40px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.35),transparent)}
+.rail .art .cane{position:absolute;left:0;bottom:0;width:100%;height:auto;transform-origin:30% 100%;animation:sway 6s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(20,0,60,.35))}
+@keyframes sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-2px)}}
+.rail .fx i{position:absolute;left:var(--x);bottom:60px;width:var(--s);height:var(--s);border-radius:2px;background:#fff;opacity:0;transform:rotate(45deg);
+ box-shadow:0 0 8px 2px rgba(255,230,170,.8);animation:rise var(--t) linear var(--d) infinite}
+@keyframes rise{0%{opacity:0;transform:translateY(0) rotate(45deg)}15%{opacity:.95}70%{opacity:.6}100%{opacity:0;transform:translateY(-240px) translateX(-14px) rotate(225deg)}}
+.head .sky{position:absolute;right:290px;top:0;height:112px;width:auto;opacity:.95;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+@media (prefers-reduced-motion:reduce){.rail .art .cane{animation:none}.rail .fx{display:none}}
+
+/* ---------- v4: dashboard fits one screen, big type, details in a popup ---------- */
+.sh{cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;flex-direction:column}
+.sh:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(40,20,90,.05),0 18px 36px -16px rgba(40,20,90,.28)}
+.sh .big{font-size:60px;margin-top:14px;letter-spacing:-1px}
+.sh .big u{font-size:20px;letter-spacing:0}
+.sh .lbl{font-size:16px;color:var(--mute);margin-top:2px;position:relative;z-index:1}
+.kv2{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--c) 35%,transparent)}
+.kv2.one{grid-template-columns:1fr;border-top:0;padding-top:0}
+.kv2 span{display:block;font-size:14px;line-height:1.3;color:var(--faint)}
+.kv2 b{display:block;font-family:'Kanit';font-size:24px;font-weight:500;line-height:1.2}
+.kv2 .key b{font-size:30px;font-weight:600;color:var(--cd)}
+.kv2 u{text-decoration:none;font-size:15px;color:var(--faint);margin-left:4px;font-weight:400}
+.sh .state{font-size:18px}
+.sh .go{align-self:flex-start}
+.sh .more{margin-top:auto;padding-top:10px;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;font-family:'Kanit';font-size:14px;color:var(--cd);position:relative;z-index:1}
+.sh .more .ico{width:15px;height:15px}
+.dash2{grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);margin-top:20px;align-items:stretch}
+.chartc,.keys{display:flex;flex-direction:column;min-height:0}
+.ctl .sp{flex:1}.ctl .seg button{min-height:38px;padding:0 14px}
+.chartbox{position:relative;height:300px;min-height:0;margin-top:4px}
+.chartbox svg{display:block}
+.chartbox .nodata{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(420px,90%);margin:0;box-shadow:var(--shadow);background:rgba(243,239,251,.96)}
+.kgrid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;margin:14px 0}
+.kt{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;padding:14px 16px;border:0;border-radius:18px;background:#F6F4FB;text-align:left;cursor:pointer}
+.kt:hover{background:#EFEAF9}
+.kt .l{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:'Anuphan';font-size:15px;color:var(--mute)}
+.kt b{font-family:'Kanit';font-size:34px;font-weight:600;line-height:1.05;color:#251552}
+.kt b u{text-decoration:none;font-size:15px;font-weight:400;color:var(--faint);margin-left:4px}
+.cta.wide{width:100%;justify-content:center;margin-top:0}
+/* popup */
+.pop{width:min(1100px,94vw);max-height:90dvh;padding:0;border:0;border-radius:26px;background:#fff;color:var(--ink);box-shadow:0 30px 80px -20px rgba(30,10,70,.45);overflow:hidden}
+.pop::backdrop{background:rgba(31,20,62,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.pop[open]{display:flex;flex-direction:column;animation:popin .2s ease-out}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.phd{display:flex;align-items:center;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.phd h2{margin:0;display:flex;align-items:center;gap:10px;font-size:24px;color:#251552}.phd h2 .ico{width:26px;height:26px;color:var(--brand1)}
+.pdot{width:14px;height:14px;border-radius:50%}
+.pdate{margin-left:auto;color:var(--faint)}
+.x{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:#F3EFFB;color:var(--brand1);cursor:pointer}
+.pbody{padding:6px 24px 22px;overflow:auto}
+.pop table td{font-size:17px;padding:12px}.pop th{font-size:15px}
+.pop:has(.plist){width:min(620px,94vw)}
+.plist{display:grid;margin:8px 0 16px}
+.pl{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 4px;border-bottom:1px solid #F2EFF8;font-size:17px}
+.pl .tag{margin-left:10px}
+.pl b{font-family:'Kanit';font-size:22px;font-weight:500}.pl b u{text-decoration:none;font-size:14px;color:var(--faint);margin-left:6px;font-weight:400}
+.pl.strong b{font-size:26px;font-weight:600;color:#251552}
+@media (min-width:1101px) and (min-height:680px){
+ body.fit .page{min-height:100dvh;display:grid;grid-template-rows:auto auto 1fr;padding-bottom:22px}
+ body.fit .head{min-height:88px;padding:12px 0}
+ body.fit #app{min-height:0;display:flex;flex-direction:column}
+ body.fit .dash2{flex:1}
+ body.fit .chartbox{flex:1;height:auto;min-height:200px}
+}
+@media (min-width:1101px) and (max-height:880px){
+ body.fit .head{min-height:78px;padding:10px 0}.head h1{font-size:27px}.head .sky{height:88px}
+ .sh{min-height:0;padding:14px 18px}.sh-hd .ic{width:40px;height:40px}.sh-hd b{font-size:23px}
+ .sh .big{font-size:48px;margin-top:8px}.kv2{margin-top:8px;padding-top:8px}.kv2 .key b{font-size:26px}.kv2 b{font-size:21px}
+ .dash2{margin-top:16px}.card{padding:16px 20px 14px}.kgrid{margin:10px 0;gap:10px}.kt{padding:10px 14px}.kt b{font-size:28px}
+ .lg{margin:8px 0 2px}.cta{min-height:46px}body.fit .chartbox{min-height:150px}body.fit .page{padding-bottom:8px}.kv2 span{font-size:13px}.sh .more{padding-top:6px}
+}
+@media (max-width:1100px){.dash2{grid-template-columns:1fr}}
+@media (max-width:900px){.sh .big{font-size:48px}.kgrid{grid-auto-rows:auto}.ctl .sp{display:none}}
+
+/* real logo, clear date, big factory behind the cards */
+.brand .mk{background:#fff;padding:3px}.brand .mk img{display:block;width:44px;height:44px;border-radius:10px}
+.page{position:relative;isolation:isolate}
+.factory{position:absolute;top:0;right:0;width:min(1300px,92%);height:430px;z-index:-1;pointer-events:none;
+ background:url(img/factory-wide.webp) right 20px/cover no-repeat}
+.head .lead .ico{display:none}
+.date{gap:6px;padding:6px;border-radius:22px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.date button{width:42px;height:42px}
+.date .dv{position:relative;display:flex;align-items:center;gap:12px;padding:4px 16px;border-radius:16px;cursor:pointer}
+.date .dv:hover{background:#F6F2FD}
+.date .dv .ico{width:26px;height:26px;color:var(--brand1)}
+.date .dv small{display:block;font-size:13px;color:var(--faint);line-height:1.2}
+.date .dv b{display:block;font-family:'Kanit';font-size:22px;font-weight:600;color:#251552;line-height:1.2;white-space:nowrap}
+.date .dv input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:0}
+.date .dv input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.date .tdy{width:auto;padding:0 16px;border-radius:14px;background:linear-gradient(90deg,var(--cta1),var(--cta2));color:#2B1700;font-family:'Kanit';font-size:16px}
+.date .tdy[hidden]{display:none}
+.sh{background:linear-gradient(165deg,color-mix(in srgb,var(--cbg) 78%,transparent) 0%,rgba(255,255,255,.66) 80%);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+.card{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+@media (max-width:900px){.factory{height:260px;width:100%}.date .dv b{font-size:18px}}
+#prev:disabled,#next:disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+
+/* ---------- crisp cards: solid colour header band + opaque body so each card reads at a glance ---------- */
+.sh{--py:20px;--px:22px;padding:var(--py) var(--px);
+ border:2px solid color-mix(in srgb,var(--c) 70%,#fff);
+ background:linear-gradient(180deg,var(--cbg) 0%,#fff 55%);-webkit-backdrop-filter:none;backdrop-filter:none;
+ box-shadow:0 1px 2px rgba(40,20,90,.06),0 16px 30px -18px color-mix(in srgb,var(--c) 70%,#000)}
+.sh:hover{box-shadow:0 2px 4px rgba(40,20,90,.06),0 22px 40px -18px color-mix(in srgb,var(--c) 80%,#000)}
+.sh-hd{margin:calc(-1*var(--py)) calc(-1*var(--px)) 0;padding:12px var(--px);flex-wrap:nowrap;
+ background:linear-gradient(120deg,var(--c),var(--cd));position:relative;z-index:1}
+.sh-hd b{color:#fff}
+.sh-hd .ic{background:rgba(255,255,255,.22);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.sh-hd .tm{background:#fff;color:var(--cd);font-weight:500}
+.sh .big{color:var(--cd)}
+.sh .wm{opacity:.13}
+@media (min-width:1101px) and (max-height:880px){.sh{--py:14px;--px:18px}.sh-hd{padding:10px var(--px)}}
+@media (max-width:1500px){.sh-hd{gap:9px}.sh-hd .tm{font-size:13px;padding:2px 9px}.sh-hd .ic{width:38px;height:38px;border-radius:12px}.sh-hd .ic svg{width:22px;height:22px}.sh-hd b{font-size:22px}}
+
+/* shift badges (user-supplied art) */
+.sh-hd .badge{width:54px;height:54px;flex:none;margin:-4px 0;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.28))}
+.sh-hd{padding-top:10px;padding-bottom:10px}
+.pbadge{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.2))}
+@media (max-width:1500px){.sh-hd .badge{width:46px;height:46px}}
+@media (min-width:1101px) and (max-height:880px){.sh-hd .badge{width:44px;height:44px}.sh-hd{padding-top:8px;padding-bottom:8px}}
+
+/* badge-led header: light band, the badge carries the colour; thick colour cap on top */
+.sh{border-top-width:6px;border-top-color:var(--c)}
+.sh-hd{background:linear-gradient(180deg,var(--cbg),#fff);border-bottom:1.5px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.sh-hd b{color:var(--cd);font-size:26px}
+.sh-hd .tm{background:var(--c);color:#fff}
+.sh-hd .badge{width:62px;height:62px;margin:-6px 0}
+@media (max-width:1500px){.sh-hd .badge{width:54px;height:54px}.sh-hd b{font-size:23px}}
+@media (min-width:1101px) and (max-height:880px){.sh-hd .badge{width:48px;height:48px;margin:-4px 0}.sh-hd b{font-size:22px}}
+
+/* big coloured shift name replaces the picture badge */
+.sh-hd{align-items:center;padding-top:8px;padding-bottom:8px}
+.sh-hd .nm{display:flex;align-items:baseline;gap:6px;line-height:1;white-space:nowrap}
+.sh-hd .nm small{font-family:'Kanit';font-size:22px;font-weight:500;color:var(--cd)}
+.sh-hd .nm .L{font-family:'Kanit';font-size:56px;font-weight:700;line-height:.95;letter-spacing:-1px;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff) 0%,var(--c) 45%,var(--cd) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 4px color-mix(in srgb,var(--c) 35%,transparent))}
+.sh-hd .nm.day .L{font-size:38px;font-weight:600;letter-spacing:0;padding:6px 0}
+.sh-hd .tm{font-size:15px;padding:3px 12px}
+.pL{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;color:#fff;font-family:'Kanit';font-size:24px;font-weight:700}
+@media (max-width:1500px){.sh-hd .nm .L{font-size:48px}.sh-hd .nm.day .L{font-size:32px}.sh-hd .nm small{font-size:19px}.sh-hd .tm{font-size:13px;padding:2px 9px}}
+@media (min-width:1101px) and (max-height:880px){.sh-hd .nm .L{font-size:44px}.sh-hd .nm.day .L{font-size:30px;padding:4px 0}}
+
+/* ---------- input page: crisp frames + unmistakable input fields ---------- */
+.flow .st{border:1.5px solid #DCD5EC;box-shadow:0 1px 2px rgba(40,20,90,.06),0 10px 22px -14px rgba(40,20,90,.35)}
+#app .card{background:#fff;border:1.5px solid #DCD5EC;box-shadow:0 1px 2px rgba(40,20,90,.06),0 14px 30px -18px rgba(40,20,90,.4);-webkit-backdrop-filter:none;backdrop-filter:none}
+#app .card h2{padding-bottom:10px;border-bottom:1.5px solid #EEE9F7;margin-bottom:6px}
+#app .card .sub{margin-top:4px}
+#app .card.ro{border-left:6px solid #3D6FD8}
+#app .card.fill{border:2px solid #F5A14A;border-left:6px solid #E57A00;background:linear-gradient(180deg,#FFF8EE 0,#fff 120px)}
+#app .card.fill h2{border-bottom-color:#FBDDB8}
+#app .card.out{border-left:6px solid #8E5BE0}
+.need{margin-left:auto;padding:3px 12px;border-radius:99px;background:#E57A00;color:#fff;font-family:'Kanit';font-size:14px;font-weight:500}
+/* read-only values look locked */
+.card.ro .val{background:#F1EFF7;border:1.5px dashed #D3CCE3}
+/* manual fields: big, warm, obvious */
+.val.edit{width:220px;height:56px;border:2px solid #F5A14A;background:#FFF7EC;box-shadow:inset 0 1px 2px rgba(150,70,0,.08)}
+.val.edit input{font-size:22px;color:#251552}
+.val.edit input::placeholder{color:#E3A56A;font-size:16px;font-weight:500}
+.val.edit:has(input:not(:placeholder-shown)){background:#fff;border-color:#2FA36B}
+.val.edit:focus-within{border-color:#E57A00;background:#fff;box-shadow:0 0 0 5px rgba(229,122,0,.2)}
+.card.fill .row{padding:14px 0}
+/* shift picker: big coloured letter, active shift unmistakable */
+.shift{min-height:70px;padding:8px 18px 8px 12px;border-width:2px;border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.shift::before{display:none}
+.shift .L{font-family:'Kanit';font-size:42px;font-weight:700;line-height:1;width:52px;text-align:center;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 45%,var(--cd,var(--c)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.shift[data-shift=A]{--cd:var(--Ad)}.shift[data-shift=B]{--cd:var(--Bd)}.shift[data-shift=C]{--cd:var(--Cd)}
+.shift.on{border-width:3px;border-color:var(--c);background:linear-gradient(180deg,var(--cbg),#fff)}
+@media (max-width:700px){.val.edit{width:150px}}
+
+/* ---------- history page ---------- */
+.tctl{display:flex;justify-content:flex-end;margin-top:-6px}
+.tflow{grid-template-columns:repeat(4,1fr)}
+.tflow .st .v{font-size:34px;font-weight:600}
+#app .card.tchart{border-left:6px solid #8E5BE0}
+#app .card.tchart .chartbox{height:340px}
+#app .card.ttable{margin-top:20px;border-left:6px solid #14946A}
+.ttable h2 small{margin-left:auto;font-family:'Anuphan';font-size:14px;font-weight:400;color:var(--faint)}
+.ttable th.l,.ttable td.l{text-align:left}
+.ttable th{font-size:15px}
+.ttable td{padding:12px;vertical-align:middle}
+.ttable td b{display:block;font-family:'Kanit';font-size:20px;font-weight:600;color:#251552}
+.ttable td small{display:block;font-size:13px;color:var(--faint)}
+.ttable td.l b{font-size:17px}
+.ttable td.day b{color:#0B6E4E}
+.ttable td.na,.ttable .na{color:#B7B0C9;font-size:14px}
+.ttable td.miss{color:#C66A00;font-size:14px;font-weight:500}
+.ttable tbody tr{cursor:pointer}
+.ttable tbody tr:hover td{background:#F7F4FD}
+.ttable tbody tr:focus-visible{outline:3px solid #8E5BE0;outline-offset:-3px}
+.ttable th.day{color:#0B6E4E}
+.pL.sm{width:30px;height:30px;font-size:18px;border-radius:9px}
+@media (max-width:900px){.tflow{grid-template-columns:1fr 1fr}}
+
+/* shift picker = tabs, not cards: equal size, tinted when idle, solid colour when chosen */
+.shifts{display:grid;grid-auto-flow:column;grid-auto-columns:300px;gap:12px}
+.shift{width:300px;height:78px;min-height:0;box-sizing:border-box;justify-content:flex-start;border-radius:20px;
+ background:var(--cbg);border:2px solid color-mix(in srgb,var(--c) 40%,#fff);box-shadow:none;transition:background .15s,border-color .15s}
+.shift:hover{border-color:var(--c)}
+.shift>div{flex:1;min-width:0}
+.shift small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shift .chip{flex:none}
+.shift.on{background:linear-gradient(135deg,var(--c),var(--cd));border:2px solid var(--cd);box-shadow:0 12px 24px -14px var(--c)}
+.shift.on .L{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff}
+.shift.on b{color:#fff}.shift.on small{color:rgba(255,255,255,.85)}
+.shift.on .chip{background:#fff;color:var(--cd)}
+.shift.on .chip svg{color:var(--cd)}
+.shift.off{background:#eef0f4;border:2px dashed #cfd4dd;cursor:default;box-shadow:none}.shift.off>*{opacity:.45}.shift.off:hover{border-color:#cfd4dd}
+@media (max-width:700px){.shifts{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:1fr}.shift{width:100%}}
+
+/* shift popup fits the screen: compact rows that scale with height, action in a fixed footer */
+.pop:has(.plist){width:min(640px,94vw)}
+.plist{margin:2px 0 4px}
+.pl{padding:clamp(4px,1.05vh,12px) 4px;font-size:clamp(14px,1.75vh,17px)}
+.pl b{font-size:clamp(17px,2.2vh,22px)}.pl.strong b{font-size:clamp(19px,2.5vh,26px)}
+.pl .tag{font-size:12px}
+.pfoot{padding:12px 24px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.pfoot .cta{margin:0}
+.phd{padding:clamp(12px,1.8vh,20px) 24px}
+.pop:has(.plist) .pbody{padding:2px 24px 4px}
+.pop{max-height:95dvh}
+.plist .pl:last-child{border-bottom:0}
+
+/* date control: same size on every day; "วันนี้" always there, faded when already today */
+.date .dv{width:270px;box-sizing:border-box}
+.date .dv>div{min-width:0}
+.date .dv b{overflow:hidden;text-overflow:ellipsis}
+.date .tdy:disabled{opacity:.4;cursor:default;box-shadow:none}
+@media (max-width:900px){.date .dv{width:auto;flex:1}}
+
+/* history table: each shift is its own tinted column, centred under its letter */
+.ttable table.tt{table-layout:fixed}
+.ttable th.A,.ttable th.B,.ttable th.C,.ttable td.cA,.ttable td.cB,.ttable td.cC,.ttable th.day,.ttable td.day{text-align:center}
+.ttable th .pL.sm{display:grid;margin:0 auto 4px}
+.ttable th small{font-size:12px}
+.ttable td.cA,.ttable td.cB,.ttable td.cC{border-left:3px solid #fff;border-right:3px solid #fff}
+.ttable th:last-child,.ttable td:last-child{text-align:right}
+
+/* a shift with no crew today (2-shift days) stays in place, faded */
+.sh.off{background:#F4F2F8;border-color:#DCD7E6;border-top-color:color-mix(in srgb,var(--c) 35%,#DCD7E6);filter:saturate(.3);cursor:default;box-shadow:none}
+.sh.off>*{opacity:.5}.sh.off .wm{opacity:.07}.sh.off .sh-hd{background:transparent}
+.sh.off:hover{transform:none;box-shadow:none}
+.sh.off .offnote{margin:6px 0 0;font-size:14px;color:var(--faint);position:relative;z-index:1}
+
+/* sign-in */
+.who{margin-top:10px}
+.whobtn{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 14px;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-family:'Kanit';font-size:15px;cursor:pointer}
+.whobtn:hover{background:rgba(255,255,255,.18)}.whobtn .ico{width:18px;height:18px}
+.whoin{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.14);color:#fff;font-size:13px}
+.whoin .ico{width:18px;height:18px;flex:none}.whoin span{flex:1;min-width:0}.whoin b{display:block;font-family:'Kanit';font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.whoin{flex-wrap:wrap}.whoin span{flex:1 1 calc(100% - 30px)}.whoin button{flex:1;min-height:34px}.whoin button{white-space:nowrap;border:0;border-radius:10px;padding:6px 10px;background:#fff;color:#3E2380;font-family:'Kanit';font-size:13px;cursor:pointer}
+.pop:has(.login){width:min(440px,94vw)}
+.login{display:grid;gap:14px;padding:18px 24px 22px}
+.login label{display:grid;gap:6px;font-size:15px;color:var(--mute)}
+.login select,.login input{height:52px;padding:0 14px;border:2px solid #F5A14A;border-radius:14px;background:#FFF7EC;font-family:'Kanit';font-size:18px;color:#251552}
+.login select:focus,.login input:focus{outline:0;border-color:#E57A00;box-shadow:0 0 0 5px rgba(229,122,0,.2)}
+.lgerr{margin:0;min-height:20px;color:#C62828;font-size:14px}
+.login .note{margin:0;text-align:center}
+.save .ico{width:20px;height:20px;margin-right:6px;vertical-align:-3px}
+.val.edit:has(input:disabled){background:#F4F2F8;border:2px dashed #D9D3E6;box-shadow:none}
+.val.edit input:disabled{color:#251552;-webkit-text-fill-color:#251552}
+.val.edit input:disabled::placeholder{color:#B7B0C9;-webkit-text-fill-color:#B7B0C9}
+
+/* per-shift key numbers */
+.keys{--c:var(--A);--cd:var(--Ad)}.keys.kB{--c:var(--B);--cd:var(--Bd)}.keys.kC{--c:var(--C);--cd:var(--Cd)}
+.keys h2{flex-wrap:wrap}.kwhen{margin-left:auto;font-family:'Anuphan';font-size:14px;font-weight:500;color:var(--cd);background:color-mix(in srgb,var(--c) 12%,#fff);padding:4px 12px;border-radius:999px}
+.khd{display:flex;align-items:center;gap:12px}.khd h2{margin:0}
+.kseg{margin-left:auto;display:flex;gap:6px}
+.kseg button{display:grid;place-items:center;width:52px;height:42px;padding:0;border-radius:14px;border:2px solid color-mix(in srgb,var(--k) 35%,#fff);background:#fff;cursor:pointer;font-family:'Anuphan';font-size:13px;color:var(--mute);text-align:left}
+.kseg button b{font-family:'Kanit';font-size:24px;font-weight:700;color:var(--k);line-height:1}
+.kseg .kA{--k:var(--A)}.kseg .kB{--k:var(--B)}.kseg .kC{--k:var(--C)}
+.kseg button.on{background:var(--k);border-color:var(--k);color:#fff;box-shadow:0 8px 18px -10px var(--k)}.kseg button.on b{color:#fff}
+.kseg button.off{background:#eef0f4;border:2px dashed #cfd4dd;cursor:default}.kseg button.off>*{opacity:.45}.kseg button.off b{color:#8a93a3}
+.keys .kt{background:color-mix(in srgb,var(--c) 7%,#fff);box-shadow:inset 4px 0 0 var(--c)}
+.keys .kt:hover{background:color-mix(in srgb,var(--c) 13%,#fff)}
+.keys .kt b{color:var(--cd)}.keys .kt small{font-size:13px;color:var(--faint)}
+.mlist{display:grid;gap:10px;margin:6px 0 10px}
+.mrow{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;border:2px solid color-mix(in srgb,var(--c,#ccc) 30%,#fff);background:color-mix(in srgb,var(--c,#ccc) 6%,#fff);text-align:left;cursor:pointer;font:inherit;width:100%}
+.mrow:hover{border-color:var(--c)}
+.mrow.off{background:#eef0f4;border:2px dashed #cfd4dd;cursor:default}.mrow.off>*{opacity:.5}
+.mi{flex:1;min-width:0;display:grid;gap:3px}.mi b{font-family:'Kanit';font-size:17px;font-weight:600;color:#251552}.mi b span{font-weight:400;font-size:14px;color:var(--mute);margin-left:6px}
+.mi small{font-size:13px;color:var(--faint)}
+.bar{display:block;height:8px;border-radius:9px;background:#EEEAF6;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.mv{font-family:'Kanit';font-size:30px;font-weight:600;color:var(--c,#555);white-space:nowrap}.mv u{text-decoration:none;font-size:14px;color:var(--faint);margin-left:4px;font-weight:400}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">ข้ามไปเนื้อหา</a>
+<div class="shell">
+<aside class="rail">
+  <div class="brand">
+    <div class="mk"><img src="img/mitr-logo.webp" alt="Mitr Lao Sugar" width="44" height="44"></div>
+    <div><b>MITR LAO<br>SUGAR</b><small>Mitr Phol Group</small></div>
+  </div>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <a data-v="dash"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg><span>แต่ละกะทำน้ำตาล</span></a>
+    <a data-v="input"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/></svg><span>บันทึกข้อมูล</span></a>
+    <a data-v="trend"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19l16 0"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/></svg><span>ย้อนหลังรายกะ</span></a>
+  </nav>
+  <div class="moi" id="status"><i></i><span>กำลังโหลด…</span></div>
+  <div id="who" class="who"></div>
+  <div class="art" aria-hidden="true">
+    <div class="glow"></div>
+    <img class="cane" src="img/cane.webp" alt="">
+    <div class="fx"><i style="--x:62%;--d:0s;--t:6s;--s:6px"></i><i style="--x:74%;--d:1.4s;--t:7s;--s:4px"></i><i style="--x:84%;--d:2.6s;--t:6.5s;--s:5px"></i><i style="--x:56%;--d:3.3s;--t:8s;--s:3px"></i><i style="--x:90%;--d:4.1s;--t:7.5s;--s:4px"></i><i style="--x:68%;--d:5.2s;--t:6s;--s:3px"></i><i style="--x:78%;--d:0.7s;--t:9s;--s:5px"></i><i style="--x:48%;--d:2.1s;--t:7s;--s:3px"></i></div>
+  </div>
+</aside>
+
+<div class="page">
+  <div class="factory" aria-hidden="true"></div>
+  <header class="head">
+    <div class="title" id="title"></div>
+
+    <div class="sp"></div>
+    <div class="date"><button id="prev" aria-label="วันก่อนหน้า"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg></button>
+      <label class="dv"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/></svg><span><small>วันผลิต</small><b id="dayTxt">—</b></span><input type="date" id="day" aria-label="เลือกวันผลิต"></label>
+      <button id="next" aria-label="วันถัดไป"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button>
+      <button id="today" class="tdy">วันนี้</button></div>
+  </header>
+  <section id="hero"></section>
+  <main id="app"></main>
+</div>
+</div>
+<dialog id="pop" class="pop" aria-label="รายละเอียด"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+const sv=(p,w=2)=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO={lock:sv('<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>'),check:sv('<path d="M5 12l5 5l10 -10"/>'),arrow:sv('<path d="M5 12l14 0"/><path d="M13 18l6 -6"/><path d="M13 6l6 6"/>'),pen:sv('<path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>'),cal:sv('<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/>'),layers:sv('<path d="M12 4l-8 4l8 4l8 -4l-8 -4"/><path d="M4 12l8 4l8 -4"/><path d="M4 16l8 4l8 -4"/>'),db:sv('<path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0"/><path d="M4 6v6a8 3 0 0 0 16 0v-6"/><path d="M4 12v6a8 3 0 0 0 16 0v-6"/>'),chart:sv('<path d="M4 19l16 0"/><path d="M4 15l4 -6l4 2l4 -5l4 4"/>'),factory:sv('<path d="M3 21h18"/><path d="M5 21v-12l5 4v-4l5 4h4"/><path d="M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582"/><path d="M9 17h1"/><path d="M14 17h1"/>'),x:sv('<path d="M18 6l-12 12"/><path d="M6 6l12 12"/>')};
+const CANE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a10 10 0 1 0 20 0"/><path d="M12 19a10 10 0 0 1 10 -10"/><path d="M2 9a10 10 0 0 1 10 10"/><path d="M12 4a9.7 9.7 0 0 1 2.99 7.5"/><path d="M9.01 11.5a9.7 9.7 0 0 1 2.99 -7.5"/></svg>';
+const CUBE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16.5l-5 -3l5 -3l5 3v5.5l-5 3l0 -5.5"/><path d="M2 13.5v5.5l5 3"/><path d="M7 16.545l5 -3.03"/><path d="M17 16.5l-5 -3l5 -3l5 3v5.5l-5 3l0 -5.5"/><path d="M12 19l5 3"/><path d="M17 16.5l5 -3"/><path d="M12 13.5v-5.5l-5 -3l5 -3l5 3v5.5"/><path d="M7 5.03v5.455"/><path d="M12 8l5 -3"/></svg>';
+
+const FIELDS=[ // shift inputs
+  {k:'cj_flow',no:2,l:'Flow Clarified Juice',s:'เฉลี่ยกะ (ยังไม่มีใน PI)',u:'m³/h',d:1},
+  {k:'syr_brix',no:3,l:'Brix Syrup',s:'เฉลี่ยกะ (ยังไม่มีใน PI)',u:'%',d:1},
+  {k:'sugar_avg',no:5,l:'น้ำตาลเฉลี่ย',s:'',u:'t',d:1},
+  {k:'stock',no:6,l:'น้ำตาล Stock',s:'',u:'t',d:1},
+  {k:'sugar_shift',no:7,l:'น้ำตาลรวมกะ',s:'',u:'t',d:1}];
+const LBL={cj_flow:'Flow Clarified Juice',syr_brix:'Brix Syrup',sugar_avg:'น้ำตาลเฉลี่ย',stock:'น้ำตาล Stock',sugar_shift:'น้ำตาลรวมกะ',ccs:'CCS คาดการณ์ประจำวัน'};
+const SC={A:'#E57A00',B:'#9548DD',C:'#2F6FE4'};
+const st={view:location.hash==='#input'?'input':location.hash==='#trend'?'trend':'dash',day:null,data:null,shift:null,draft:{},range:7,trend:null,metric:'sugar',kshift:null};
+const fmt=(v,d=1)=>v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ictDay=()=>{const t=new Date(Date.now()+7*3600e3);if(t.getUTCHours()<8)t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)};
+const thDate=d=>new Date(d+'T00:00:00').toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const thShort=d=>new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'});
+const hhmm=iso=>iso?new Date(iso).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'}):'';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+// ---------- formulas (single place) ----------
+function calc(s,ccs,K){
+  const m=s.mois||{},i=s.inp||{},cane=m.cane_t;
+  const f4=i.cj_flow!=null&&i.syr_brix?i.cj_flow*K.k4/i.syr_brix:null;
+  const f8=i.stock!=null&&i.sugar_shift!=null&&cane?(i.stock+i.sugar_shift)*K.k8/cane:null;
+  const f10=f8!=null&&ccs?f8*K.k10/ccs:null;
+  return {f4,f8,f10};
+}
+function daily(d){
+  const K=d.cfg,ccs=d.daily.ccs,S=d.shifts.filter(s=>s.started);
+  const sum=a=>a.reduce((x,y)=>x+y,0);
+  const w=(key,src)=>{let n=0,t=0;S.forEach(s=>{const v=(src==='m'?s.mois:s.inp)[key],h=src==='m'?(s.mois.mj_n||0):s.hours;if(v!=null&&h){n+=h;t+=v*h}});return n?t/n:null};
+  const canes=S.filter(s=>s.mois.cane_t!=null);
+  const cane=canes.length?sum(canes.map(s=>s.mois.cane_t)):null;
+  const hrs=sum(canes.map(s=>Math.min(s.hours,s.mois.elapsed_h||s.hours)));
+  const cj=w('cj_flow','i'),bx=w('syr_brix','i');
+  const sav=S.map(s=>s.inp.sugar_avg).filter(v=>v!=null);
+  const withSugar=S.filter(s=>s.inp.sugar_shift!=null);
+  const lastStock=[...S].reverse().find(s=>s.inp.stock!=null);
+  const sugar=withSugar.length?sum(withSugar.map(s=>s.inp.sugar_shift)):null;
+  const caneY=sum(withSugar.map(s=>s.mois.cane_t||0));
+  const f8=sugar!=null&&lastStock&&caneY?(lastStock.inp.stock+sugar)*K.k8/caneY:null;
+  return {cane,cane_avg:cane&&hrs?cane/hrs:null,mj:w('mj_avg','m'),cj,bx,f4:cj!=null&&bx?cj*K.k4/bx:null,
+    sugar_avg:sav.length?sum(sav)/sav.length:null,stock:lastStock?lastStock.inp.stock:null,sugar,f8,ccs,f10:f8!=null&&ccs?f8*K.k10/ccs:null};
+}
+
+// ---------- data ----------
+// ---------- data layer: Apps Script web app when API_URL is set, else the local server.py ----------
+const API_URL='https://script.google.com/macros/s/AKfycbxFteiHZogxsgtsDaTZ_fWfdbgSZYqSlHM0zEw_4sW-b2NkTbHajlp36q-Yn-vl_WJP/exec';   // ← วาง URL ของ Apps Script web app (…/exec) ตรงนี้หลัง deploy
+const REMOTE=!!API_URL;
+const apiGet=(action,q)=>fetch(REMOTE?`${API_URL}?action=${action}&${q}`:`/api/${action}?${q}`).then(r=>r.json());
+const apiPost=b=>fetch(REMOTE?API_URL:'/api/save',REMOTE?{method:'POST',body:JSON.stringify(b)}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const who=()=>{try{return JSON.parse(sessionStorage.getItem('msb_user')||'null')}catch(e){return null}};
+const canEdit=()=>!REMOTE||!!who();
+async function load(quiet){
+  try{
+    const d=await apiGet('day','d='+st.day);if(d.error)throw new Error(d.error);
+    st.data=d;
+    const s=$('#status');s.className='moi'+(d.mois_ok?'':' off');
+    s.querySelector('span').textContent=d.mois_ok?'เชื่อมต่อ MOIS · อัปเดต '+hhmm(d.now):(REMOTE?'ข้อมูล MOIS ยังไม่อัปเดต'+(d.now?' · ล่าสุด '+hhmm(d.now):''):'ไม่พบฐานข้อมูล MOIS');
+    if(st.shift==null){const run=d.shifts.filter(x=>x.started);st.shift=(run.find(x=>!x.closed)||run[run.length-1]||d.shifts[0]).code}
+    if(!quiet)st.draft={};
+    render();
+  }catch(e){$('#hero').innerHTML='';$('#app').innerHTML='<div class="card empty" role="alert">โหลดข้อมูลไม่ได้ ('+e.message+')<br>ตรวจการเชื่อมต่อ แล้วกดลองใหม่<br><button class="cta retry" onclick="load()">ลองใหม่</button></div>'}
+}
+async function loadTrend(){
+  const j=await apiGet('range','to='+st.day+'&n='+st.range);st.trend=j.days||[];render();
+}
+const START='2026-12-01'; // first production day shown
+function setDay(d){const top=ictDay();if(d<START)d=START;if(d>top)d=top;st.day=d;$('#prev').disabled=d<=START;$('#next').disabled=d>=top;$('#day').max=top;$('#day').value=d;$('#dayTxt').textContent=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'][new Date(d+'T00:00:00').getDay()]+' '+new Date(d+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});$('#today').hidden=false;$('#today').disabled=d===ictDay();history.replaceState(null,'','?d='+d+location.hash);st.shift=null;st.trend=null;load()}
+
+// ---------- views ----------
+function tag(k){return `<span class="tag ${k}">${{mois:'MOIS',manual:'กรอก',calc:'คำนวณ'}[k]}</span>`}
+function row(no,l,s,kind,valHtml){return `<div class="row"><div class="no" aria-hidden="true">${no}</div><div class="lab"><div class="t">${l}${tag(kind)}</div>${s?`<small>${s}</small>`:''}</div><div>${valHtml}${kind==='manual'?'<div class="err">ใส่ได้เฉพาะตัวเลข เช่น 62.5</div>':''}</div></div>`}
+const ro=(v,u,d=1)=>`<div class="val"><b class="num ${v==null?'dash':''}">${fmt(v,d)}</b><u>${u}</u></div>`;
+const ed=(k,v,u,scope)=>`<label class="val edit"><input ${canEdit()?"":"disabled"} inputmode="decimal" aria-label="${LBL[k]||k}" data-k="${k}" data-scope="${scope}" value="${v??''}" placeholder="${canEdit()?"กรอก":"—"}"><u>${u}</u></label>`;
+
+function cur(){const d=st.data,s=d.shifts.find(x=>x.code===st.shift);
+  const inp={...s.inp};for(const k in st.draft)if(k!=='ccs')inp[k]=st.draft[k];
+  const ccs='ccs' in st.draft?st.draft.ccs:d.daily.ccs;return {s:{...s,inp},ccs}}
+
+function titleHtml(t,sub){return `<svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-12l5 4v-4l5 4h4"/><path d="M19 21v-8l-1.436 -9.574a.5 .5 0 0 0 -.495 -.426h-1.145a.5 .5 0 0 0 -.494 .418l-1.43 8.582"/><path d="M9 17h1"/><path d="M14 17h1"/></svg><div><h1>${t}</h1><p class="lead">${ICO.cal}${sub}</p></div>`}
+
+function resultsHtml(){
+  const d=st.data,{s,ccs}=cur(),c=calc(s,ccs,d.cfg),m=s.mois||{};
+  return `<h2>ผลคำนวณกะ ${s.code}</h2><p class="sub">คำนวณใหม่ทุกครั้งที่กรอก</p>
+      <div class="res"><div class="top">4 · Flow Syrup ${tag('calc')}</div><div class="v"><b class="num">${fmt(c.f4)}</b><u>m³/h</u></div><div class="f">② × ${d.cfg.k4} ÷ ③${c.f4!=null?` = ${fmt(s.inp.cj_flow)} × ${d.cfg.k4} ÷ ${fmt(s.inp.syr_brix)}`:''}</div></div>
+      <div class="res"><div class="top">8 · Yield % Cane + Stock ${tag('calc')}</div><div class="v"><b class="num">${fmt(c.f8,2)}</b></div><div class="f">(⑥ + ⑦) × ${d.cfg.k8.toLocaleString()} ÷ อ้อยรวม${c.f8!=null?` = (${fmt(s.inp.stock)} + ${fmt(s.inp.sugar_shift)}) × ${d.cfg.k8.toLocaleString()} ÷ ${fmt(m.cane_t)}`:''}</div></div>
+      <div class="res ccs"><div class="top">10 · Yield % CCS + Stock ${tag('calc')}</div><div class="v"><b class="num">${fmt(c.f10,2)}</b><u>%</u></div><div class="f">⑧ × ${d.cfg.k10} ÷ ⑨${c.f10!=null?` = ${fmt(c.f8,2)} × ${d.cfg.k10} ÷ ${fmt(ccs,2)}`:''}</div></div>`;
+}
+function flowHtml(v){ // v: {cane,cane_avg,mj,cj,f4,bx,sugar,stock}
+  const x=(cls,k,val,u,s,src,d=1)=>`<div class="st ${cls}"><span class="src">${tag(src)}</span><div class="k">${k}</div><div class="v num">${fmt(val,d)}<u>${u}</u></div><div class="s">${s}</div></div>`;
+  return `<div class="flow" id="flow">
+   ${x('cane','อ้อยเข้าหีบ',v.cane,'t',v.cane_avg!=null?'เฉลี่ย '+fmt(v.cane_avg)+' t/h':'ยังไม่มีข้อมูลตาชั่ง','mois',0)}
+   ${x('mj','น้ำอ้อยรวม',v.mj,'m³/h','Mixed Juice · EVFIC-A006','mois')}
+   ${x('cj','น้ำอ้อยใส',v.cj,'m³/h','Clarified Juice','manual')}
+   ${x('syr','น้ำเชื่อม',v.f4,'m³/h',v.bx!=null?'Brix '+fmt(v.bx)+' %':'รอ Brix syrup','calc')}
+   ${x('sug','น้ำตาล',v.sugar,'t',v.stock!=null?'+ stock '+fmt(v.stock)+' t':'รอ stock','manual')}
+  </div>`;
+}
+function shiftBtnsHtml(){const d=st.data;
+  return d.shifts.map(x=>{const filled=FIELDS.filter(f=>x.inp[f.k]!=null).length;
+    const chip=!x.started?'<span class="chip wait">ยังไม่ถึง</span>':filled===FIELDS.length?'<span class="chip ok">'+ICO.check+'บันทึกแล้ว</span>':filled?`<span class="chip">กรอก ${filled}/${FIELDS.length}</span>`:'<span class="chip">ยังไม่กรอก</span>';
+    return `<button class="shift ${x.code===st.shift?'on':''}" data-shift="${x.code}"><span class="L">${x.code}</span><div><b>กะ ${x.code}</b><small>${x.name}${x.started&&!x.closed?' · กำลังเดิน':''}</small></div>${chip}</button>`}).join('')
+   +['A','B','C'].filter(c=>!d.shifts.some(x=>x.code===c)).map(c=>`<button class="shift off" data-shift="${c}" disabled title="วันนี้ทำงาน ${d.shifts.length} กะ"><span class="L">${c}</span><div><b>กะ ${c}</b><small>วันนี้ไม่มีกะ ${c}</small></div><span class="chip wait">พัก</span></button>`).join('');}
+function heroInput(){const d=st.data,{s}=cur(),c=calc(s,0,d.cfg),m=s.mois||{};
+  return `<div class="shifts">${shiftBtnsHtml()}</div>`+flowHtml({cane:m.cane_t,cane_avg:m.cane_avg,mj:m.mj_avg,cj:s.inp.cj_flow,f4:c.f4,bx:s.inp.syr_brix,sugar:s.inp.sugar_shift,stock:s.inp.stock});}
+function heroDash(){const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d);
+  const per=d.shifts.map(s=>({s,c:calc(s,ccs,K)}));
+  const card=x=>{const s=x.s,c=x.c,sg=s.inp.sugar_shift,cane=s.mois.cane_t;
+    const [dot,state]=!s.started?['','ยังไม่ถึงกะ']:sg==null?(s.closed?['wait','จบกะแล้ว · ยังไม่กรอกน้ำตาล']:['run','กำลังเดิน · ยังไม่กรอก']):['',''];
+    return `<article class="sh ${s.code}" data-pop="shift:${s.code}" tabindex="0" role="button" aria-label="ดูรายละเอียดกะ ${s.code}">
+      <div class="sh-hd"><b class="nm"><small>กะ</small><span class="L">${s.code}</span></b><span class="tm num">${s.name}</span></div>
+      ${sg==null?`<p class="state"><i class="dot ${dot}"></i>${state}</p>
+        ${s.started?`<div class="kv2 one"><div><span>อ้อยเข้าหีบแล้ว</span><b class="num">${fmt(cane,0)}<u>t</u></b></div></div><a class="go" href="#input" data-goinput="${s.code}">${ICO.pen}กรอกน้ำตาลกะ ${s.code}${ICO.arrow}</a>`:''}`
+      :`<div class="big num">${fmt(sg)}<u>ตัน</u></div><div class="lbl">น้ำตาลรวมกะ</div>
+        <div class="kv2"><div class="key"><span>Yield % CCS + Stock</span><b class="num">${fmt(c.f10,2)}<u>%</u></b></div><div><span>อ้อยเข้าหีบ</span><b class="num">${fmt(cane,0)}<u>t</u></b></div></div>`}
+      <span class="more">ดูรายละเอียด ${ICO.arrow}</span><span class="wm">${CANE}</span></article>`};
+  const off=c=>`<article class="sh ${c} off" aria-label="กะ ${c} พักวันนี้"><div class="sh-hd"><b class="nm"><small>กะ</small><span class="L">${c}</span></b><span class="tm">พัก</span></div><p class="state">วันนี้ไม่มีกะ ${c}</p><p class="offnote">วันนี้ทำงาน ${per.length} กะ</p><span class="wm">${CANE}</span></article>`;
+  const cols=`repeat(3,minmax(0,1fr)) minmax(0,1.15fr)`;
+  return `<div class="shs" style="grid-template-columns:${cols}">${'ABC'.split('').map(c=>{const x=per.find(p=>p.s.code===c);return x?card(x):off(c)}).join('')}
+    <article class="sh day" data-pop="table" tabindex="0" role="button" aria-label="ดูทุกรายการของวัน"><div class="sh-hd"><b class="nm day"><span class="L">รวมวัน</span></b><span class="tm">${per.length} กะ</span></div>
+      ${D.sugar==null?'<p class="state">ยังไม่มีกะที่กรอกน้ำตาล</p>':`<div class="big num">${fmt(D.sugar)}<u>ตัน</u></div><div class="lbl">น้ำตาลรวมวัน</div>`}
+      <div class="kv2"><div class="key"><span>Yield % CCS + Stock</span><b class="num">${fmt(D.f10,2)}<u>%</u></b></div><div><span>อ้อยรวมวัน</span><b class="num">${fmt(D.cane,0)}<u>t</u></b></div></div>
+      <span class="more">ดูทุกรายการ ${ICO.arrow}</span><span class="wm">${CUBE}</span></article></div>`;
+}
+function viewInput(){
+  const d=st.data,{s,ccs}=cur(),m=s.mois||{};
+  const caneSub=m.cane_hours?`ตาชั่งอ้อย ${m.cane_hours} ชม. ÷ ${s.closed?s.hours:Math.max(1,Math.min(s.hours,m.elapsed_h)).toFixed(1)} ชม.`:'ยังไม่มีข้อมูลตาชั่งในกะนี้';
+  return `<div class="cols"><div class="stack">
+    <section class="card ro"><h2>${ICO.db}ข้อมูลจาก MOIS</h2><p class="sub">อ่านอย่างเดียว · ช่วงเวลากะ ${s.name}</p>
+      ${row(0,'อ้อยเฉลี่ย',caneSub,'mois',ro(m.cane_avg,'t/h'))}
+      ${row(0,'อ้อยรวม','รวมทั้งกะ','mois',ro(m.cane_t,'t'))}
+      ${row(1,'Flow Mixed Juice',`ค่าเฉลี่ยกะ · FAF1-DCS-EVFIC-A006${m.mj_n?' · '+m.mj_n+' จุด':''}`,'mois',ro(m.mj_avg,'m³/h'))}
+    </section>
+    <section class="card fill"><h2>${ICO.pen}กรอกข้อมูลกะ ${s.code}<span class="need">ต้องกรอก</span></h2><p class="sub">${canEdit()?"ค่าที่ยังไม่มีในระบบ · พิมพ์ตัวเลขในช่องสีส้ม":"ดูได้อย่างเดียว · เข้าสู่ระบบเพื่อกรอก"}</p>
+      ${FIELDS.map(f=>row(f.no,f.l,f.s,'manual',ed(f.k,s.inp[f.k],f.u,'S'))).join('')}
+    </section>
+    <section class="card fill"><h2>${ICO.cal}ประจำวัน<span class="need">ต้องกรอก</span></h2><p class="sub">ใช้ร่วมกันทุกกะของวันนี้</p>
+      ${row(9,'CCS คาดการณ์ประจำวัน','','manual',ed('ccs',ccs,'%','D'))}
+    </section>
+  </div>
+  <div class="stack">
+    <section class="card out"><div id="results">${resultsHtml()}</div>
+      ${canEdit()?`<button class="save" id="save" ${s.started?'':'disabled'}>บันทึกกะ ${s.code}</button>`:`<button class="save" data-login>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</button>`}
+      <p class="note">${s.saved_at?'บันทึกล่าสุด '+new Date(s.saved_at).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'}):'ยังไม่เคยบันทึก'}${s.saved_by?' · โดย '+s.saved_by:''}${REMOTE?'':' · เก็บในเครื่องนี้ (data/msb.sqlite3)'}</p>
+    </section>
+    <section class="card"><h2>สัญลักษณ์</h2><div class="legend">
+      <div>${tag('mois')} ดึงจาก MOIS อัตโนมัติ (แก้ไม่ได้)</div><div>${tag('manual')} กรอกเอง (ช่องสีส้ม)</div><div>${tag('calc')} คำนวณจากสูตร</div></div></section>
+  </div></div>`;
+}
+
+function rowsDef(d,D,ccs){return [ // label, unit, kind, per-shift getter, daily value, decimals, strong
+    ['0 อ้อยเฉลี่ย','t/h','mois',x=>x.s.mois.cane_avg,D.cane_avg,1],
+    ['0 อ้อยรวม','t','mois',x=>x.s.mois.cane_t,D.cane,0],
+    ['1 Flow Mixed Juice','m³/h','mois',x=>x.s.mois.mj_avg,D.mj,1],
+    ['2 Flow Clarified Juice','m³/h','manual',x=>x.s.inp.cj_flow,D.cj,1],
+    ['3 Brix Syrup','%','manual',x=>x.s.inp.syr_brix,D.bx,1],
+    ['4 Flow Syrup','m³/h','calc',x=>x.c.f4,D.f4,1],
+    ['5 น้ำตาลเฉลี่ย','t','manual',x=>x.s.inp.sugar_avg,D.sugar_avg,1],
+    ['6 น้ำตาล Stock','t','manual',x=>x.s.inp.stock,D.stock,1],
+    ['7 น้ำตาลรวมกะ','t','manual',x=>x.s.inp.sugar_shift,D.sugar,1,1],
+    ['8 Yield % Cane + Stock','','calc',x=>x.c.f8,D.f8,2,1],
+    ['9 CCS คาดการณ์','%','manual',x=>ccs,ccs,2],
+    ['10 Yield % CCS + Stock','%','calc',x=>x.c.f10,D.f10,2,1]]}
+function tableHtml(){
+  const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d),per=d.shifts.map(s=>({s,c:calc(s,ccs,K)})),R=rowsDef(d,D,ccs);
+  return `<div class="tbl"><table><thead><tr><th>รายการ</th><th>หน่วย</th>${d.shifts.map(s=>`<th class="${s.code}"><span class="sw" style="background:${SC[s.code]}"></span>กะ ${s.code}<small class="num">${s.name}</small></th>`).join('')}<th class="day">รวมวัน</th></tr></thead>
+      <tbody>${R.map(r=>`<tr class="${r[6]?'strong':''}"><td>${r[0]}${tag(r[2])}</td><td class="u">${r[1]}</td>${per.map(x=>`<td class="n num c${x.s.code}">${fmt(r[3](x),r[5])}</td>`).join('')}<td class="n day num">${fmt(r[4],r[5])}</td></tr>`).join('')}</tbody></table></div>
+      <p class="cap">“—” = ยังไม่มีข้อมูล · รวมวัน: อ้อย/น้ำตาลรวมกะ = ผลรวม · Stock = ค่ากะล่าสุดที่กรอก · ค่าเฉลี่ย = ถ่วงตามชั่วโมง · ⑧ รวมวันใช้อ้อยเฉพาะกะที่กรอกน้ำตาลแล้ว</p>`;
+}
+function shiftPopHtml(code){
+  const d=st.data,K=d.cfg,ccs=d.daily.ccs,D=daily(d),s=d.shifts.find(x=>x.code===code),x={s,c:calc(s,ccs,K)},R=rowsDef(d,D,ccs);
+  return `<div class="plist">${R.map(r=>`<div class="pl ${r[6]?'strong':''}"><span>${r[0]}${tag(r[2])}</span><b class="num">${fmt(r[3](x),r[5])}<u>${r[1]}</u></b></div>`).join('')}</div>`;
+}
+function popHtml(){
+  const d=st.data,[k,code]=st.pop.split(':');
+  if(k==='metric')return `<div class="phd"><h2>${ICO.layers}${KM[code].l} แยกรายกะ ${tag(KM[code].kind)}</h2><span class="pdate">${thDate(d.day)}</span><button class="x" data-close aria-label="ปิด">${ICO.x}</button></div><div class="pbody">${metricPopHtml(code)}</div>`;
+  const head=k==='shift'?`<span class="pL" style="background:${SC[code]}">${code}</span>กะ ${code} · ${d.shifts.find(x=>x.code===code).name}`:`${ICO.layers}รายละเอียดทุกรายการ`;
+  return `<div class="phd"><h2>${head}</h2><span class="pdate">${thDate(d.day)}</span><button class="x" data-close aria-label="ปิด">${ICO.x}</button></div>
+    <div class="pbody">${k==='shift'?shiftPopHtml(code):tableHtml()}</div>
+    ${k==='shift'&&d.shifts.find(x=>x.code===code).started?`<div class="pfoot"><a class="cta" href="#input" data-goinput="${code}">${ICO.pen}กรอก / แก้ไขข้อมูลกะ ${code}${ICO.arrow}</a></div>`:''}`;
+}
+const KM={cane_t:{l:'อ้อยเข้าหีบ',u:'t',kind:'mois',dec:0,get:x=>x.s.mois.cane_t},
+  cane_avg:{l:'อ้อยเฉลี่ย',u:'t/h',kind:'mois',dec:1,get:x=>x.s.mois.cane_avg},
+  mj:{l:'Flow Mixed Juice',u:'m³/h',kind:'mois',dec:1,get:x=>x.s.mois.mj_avg},
+  sugar:{l:'น้ำตาลรวมกะ',u:'t',kind:'manual',dec:1,get:x=>x.s.inp.sugar_shift}};
+function metricPopHtml(k){const d=st.data,M=KM[k],ccs=d.daily.ccs;
+  const per='ABC'.split('').map(c=>{const s=d.shifts.find(x=>x.code===c);return s?{c,s,v:M.get({s,c:calc(s,ccs,d.cfg)}),y:calc(s,ccs,d.cfg).f10}:{c}});
+  const mx=Math.max(0,...per.map(p=>p.v||0));
+  return `<div class="mlist">${per.map(p=>{if(!p.s)return `<div class="mrow off"><span class="pL" style="background:#B8BECB">${p.c}</span><div class="mi"><b>กะ ${p.c}</b><small>วันนี้ไม่มีกะนี้</small></div><div class="mv">—</div></div>`;
+      const st2=!p.s.started?'ยังไม่ถึงกะ':!p.s.closed?'กำลังเดิน · ถึง '+hhmm(d.now):'จบกะแล้ว';
+      return `<button class="mrow" data-pop="shift:${p.c}" style="--c:${SC[p.c]}"><span class="pL" style="background:${SC[p.c]}">${p.c}</span>
+        <div class="mi"><b>กะ ${p.c} <span class="num">${p.s.name}</span></b><small>${st2}${k==='sugar'&&p.y!=null?' · Yield % CCS '+fmt(p.y,2)+' %':''}</small>
+        <i class="bar"><i style="width:${mx&&p.v!=null?Math.max(3,p.v/mx*100):0}%"></i></i></div>
+        <div class="mv num">${fmt(p.v,M.dec)}<u>${M.u}</u></div></button>`}).join('')}</div>
+    <p class="cap">ค่าของแต่ละกะนับเฉพาะช่วงเวลาของกะนั้น ไม่นำมารวมหรือเฉลี่ยกัน · กดแถวเพื่อดูทุกรายการของกะนั้น</p>`;
+}
+function openPop(p){st.pop=p;const dl=$('#pop');dl.innerHTML=popHtml();if(!dl.open)dl.showModal()}
+function viewDash(){
+  const d=st.data,D=daily(d),ccs=d.daily.ccs;
+  if(!d.shifts.some(x=>x.code===st.kshift)){const run=d.shifts.filter(x=>x.started);st.kshift=(run.find(x=>!x.closed)||run[run.length-1]||d.shifts[0]).code}
+  const ks=d.shifts.find(x=>x.code===st.kshift),kc=calc(ks,ccs,d.cfg);
+  const tile=(k,v,u,kind,dec,sub)=>`<button class="kt" data-pop="metric:${k}"><span class="l">${KM[k].l}${tag(kind)}</span><b class="num">${fmt(v,dec)}<u>${u}</u></b><small>${sub}</small></button>`;
+  const kstat=!ks.started?'ยังไม่ถึงกะ':!ks.closed?'กำลังเดิน · ถึง '+hhmm(d.now):'จบกะแล้ว';
+  return `<div class="grid2 dash2">
+    <section class="card chartc" id="trend"><div class="ctl"><h2>${ICO.chart}ย้อนหลังรายกะ</h2><span class="sp"></span>
+      <div class="seg">${[['sugar','น้ำตาล (t)'],['f10','Yield % CCS']].map(([k,l])=>`<button data-metric="${k}" class="${st.metric===k?'on':''}">${l}</button>`).join('')}</div>
+      <div class="seg">${[7,14,30].map(n=>`<button data-range="${n}" class="${st.range===n?'on':''}">${n} วัน</button>`).join('')}</div></div>
+      <div class="lg">${'ABC'.split('').map(c=>`<span><i style="background:${SC[c]}"></i>กะ ${c}</span>`).join('')}</div>
+      <div id="chart" class="chartbox"><div class="empty">กำลังโหลด…</div></div>
+    </section>
+    <section class="card keys k${ks.code}"><div class="khd"><h2>${ICO.layers}ตัวเลขรายกะ</h2>
+      <div class="kseg" role="tablist" aria-label="เลือกกะ">${'ABC'.split('').map(c=>{const x=d.shifts.find(y=>y.code===c);
+        return x?`<button role="tab" data-kshift="${c}" title="กะ ${c} · ${x.name}" aria-label="กะ ${c}" class="k${c} ${c===ks.code?'on':''}" aria-selected="${c===ks.code}"><b>${c}</b></button>`
+                :`<button class="k${c} off" disabled title="วันนี้ไม่มีกะ ${c}"><b>${c}</b></button>`}).join('')}</div></div>
+      <div class="kgrid">${tile('cane_t',ks.mois.cane_t,'t','mois',0,'กะ '+ks.code+' '+ks.name+' · '+kstat)}${tile('cane_avg',ks.mois.cane_avg,'t/h','mois',1,'เฉลี่ยในกะ '+ks.code)}${tile('mj',ks.mois.mj_avg,'m³/h','mois',1,'เฉลี่ยในกะ '+ks.code)}${tile('sugar',ks.inp.sugar_shift,'t','manual',1,kc.f10!=null?'Yield % CCS '+fmt(kc.f10,2)+' %':'น้ำตาลที่ผลิตในกะ '+ks.code)}</div>
+      <button class="cta wide" data-pop="shift:${ks.code}">${ICO.layers}ดูทุกรายการของกะ ${ks.code}${ICO.arrow}</button>
+    </section>
+  </div>`;
+}
+function chart(W,H){
+  W=Math.max(300,Math.round(W||460));H=Math.max(180,Math.round(H||250));const pl=52,pr=14,pt=14,pb=34;
+  const days=st.trend.map(d=>{const v={};d.shifts.forEach(s=>{v[s.code]=st.metric==='sugar'?s.inp.sugar_shift:calc(s,d.daily.ccs,d.cfg).f10});return {day:d.day,v}});
+  const all=days.flatMap(d=>Object.values(d.v).filter(v=>v!=null));const has=all.length>0;
+  const raw=has?Math.max(...all):(st.metric==='sugar'?500:100);
+  const mag=Math.pow(10,Math.floor(Math.log10(raw/5)||0)),step=[1,2,2.5,5,10].map(k=>k*mag).find(s=>s*5>=raw)||raw/5,top=step*5;
+  const X=i=>pl+(days.length<2?(W-pl-pr)/2:i*(W-pl-pr)/(days.length-1)),Y=v=>H-pb-(v/top)*(H-pb-pt);
+  let g='<defs>'+'ABC'.split('').map(c=>`<linearGradient id="ar${c}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${SC[c]}" stop-opacity=".22"/><stop offset="1" stop-color="${SC[c]}" stop-opacity="0"/></linearGradient>`).join('')+'</defs>';
+  for(let k=0;k<=5;k++){const y=Y(k*step);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${k?'#EEEAF6':'#D9D3E8'}"/><text x="${pl-10}" y="${y+5}" font-size="14" fill="#6E6987" text-anchor="end">${(k*step).toLocaleString('en-US')}</text>`}
+  const every=Math.max(1,Math.ceil(days.length/Math.floor((W-pl)/70)));
+  days.forEach((d,i)=>{if(i%every===0||i===days.length-1)g+=`<text x="${X(i)}" y="${H-10}" font-size="14" fill="#4F4A66" text-anchor="middle">${thShort(d.day)}</text>`});
+  'ABC'.split('').forEach(c=>{let seg=[];const segs=[];days.forEach((d,i)=>{const v=d.v[c];if(v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push([X(i),Y(v),d.day,v])});if(seg.length)segs.push(seg);
+    segs.forEach(s=>{const p=s.map(q=>q[0]+','+q[1]).join(' ');
+      if(s.length>1)g+=`<polygon points="${s[0][0]},${H-pb} ${p} ${s[s.length-1][0]},${H-pb}" fill="url(#ar${c})"/><polyline points="${p}" fill="none" stroke="${SC[c]}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      s.forEach(q=>g+=`<circle cx="${q[0]}" cy="${q[1]}" r="6" fill="#fff" stroke="${SC[c]}" stroke-width="3"><title>${thShort(q[2])} กะ ${c}: ${fmt(q[3],st.metric==='sugar'?1:2)}</title></circle>`)})});
+  const svg=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${st.metric==='sugar'?'น้ำตาลรายกะ':'Yield % CCS รายกะ'} ${days.length} วัน ถึง ${days[days.length-1].day}">${g}</svg>`;
+  return has?svg:svg+`<div class="nodata"><div class="t">${ICO.db}ยังไม่มีข้อมูลในช่วงนี้</div><a class="cta" href="#input" data-goinput="${st.shift||'A'}">เริ่มกรอกน้ำตาลรายกะ${ICO.arrow}</a></div>`;
+}
+function drawChart(){const b=$('#chart');if(!b)return;if(!st.trend){b.innerHTML='<div class="empty">กำลังโหลด…</div>';return}
+  b.innerHTML='';b.innerHTML=chart(b.clientWidth,b.clientHeight||280)}
+
+
+// ---------- history page ----------
+function trendRows(){return (st.trend||[]).map(d=>{const D=daily(d),per={};d.shifts.forEach(s=>{per[s.code]={sg:s.inp.sugar_shift,y:calc(s,d.daily.ccs,d.cfg).f10,started:s.started}});return {day:d.day,n:d.shifts.length,per,D}})}
+function heroTrend(){
+  const R=trendRows(),sum=a=>a.reduce((x,y)=>x+y,0);
+  const sg=R.map(r=>r.D.sugar).filter(v=>v!=null),cn=R.map(r=>r.D.cane).filter(v=>v!=null),yl=R.map(r=>r.D.f10).filter(v=>v!=null);
+  const full=R.filter(r=>Object.values(r.per).every(x=>!x.started||x.sg!=null)&&Object.values(r.per).some(x=>x.sg!=null)).length;
+  const tile=(cls,k,v,u,s)=>`<div class="st ${cls}"><div class="k">${k}</div><div class="v num">${v}<u>${u}</u></div><div class="s">${s}</div></div>`;
+  const seg=`<div class="tctl"><div class="seg">${[7,14,30].map(n=>`<button data-range="${n}" class="${st.range===n?'on':''}">${n} วัน</button>`).join('')}</div></div>`;
+  if(!st.trend)return seg+'<div class="flow tflow"><div class="st"><div class="k">กำลังโหลด…</div></div></div>';
+  return seg+`<div class="flow tflow">
+    ${tile('sug','น้ำตาลรวม',sg.length?fmt(sum(sg)):'—','ตัน',`${sg.length} วันที่มีข้อมูล`)}
+    ${tile('cane','อ้อยรวม',cn.length?fmt(sum(cn),0):'—','t','จาก MOIS')}
+    ${tile('syr','Yield % CCS + Stock เฉลี่ย',yl.length?fmt(sum(yl)/yl.length,2):'—','%','เฉลี่ยรายวัน')}
+    ${tile('cj','วันที่กรอกครบทุกกะ',full,`/ ${R.length} วัน`,'นับเฉพาะกะที่เริ่มแล้ว')}</div>`;
+}
+function viewTrend(){
+  const R=trendRows().slice().reverse();
+  const cell=(x,c)=>!x?`<td class="n na c${c}">ไม่มีกะ</td>`:!x.started?`<td class="n na c${c}">ยังไม่ถึง</td>`:x.sg==null?`<td class="n miss c${c}">ยังไม่กรอก</td>`:`<td class="n c${c}"><b class="num">${fmt(x.sg)}</b><small class="num">${fmt(x.y,2)} %</small></td>`;
+  return `<section class="card tchart"><div class="ctl"><h2>${ICO.chart}กราฟรายกะ</h2><span class="sp"></span>
+      <div class="seg">${[['sugar','น้ำตาล (t)'],['f10','Yield % CCS']].map(([k,l])=>`<button data-metric="${k}" class="${st.metric===k?'on':''}">${l}</button>`).join('')}</div></div>
+      <div class="lg">${'ABC'.split('').map(c=>`<span><i style="background:${SC[c]}"></i>กะ ${c}</span>`).join('')}</div>
+      <div id="chart" class="chartbox"><div class="empty">กำลังโหลด…</div></div></section>
+    <section class="card ttable"><h2>${ICO.layers}รายวัน<span class="sp2"></span><small>น้ำตาล (ตัน) · Yield % CCS + Stock</small></h2>
+      <div class="tbl"><table class="tt"><colgroup><col style="width:15%"><col style="width:19%"><col style="width:19%"><col style="width:19%"><col style="width:16%"><col style="width:12%"></colgroup><thead><tr><th class="l">วันผลิต</th>${'ABC'.split('').map(c=>`<th class="${c}"><span class="pL sm" style="background:${SC[c]}">${c}</span><small>กะ ${c}</small></th>`).join('')}<th class="day">รวมวัน</th><th>อ้อยรวม</th></tr></thead>
+      <tbody>${R.length?R.map(r=>`<tr data-goday="${r.day}" tabindex="0"><td class="l"><b>${thShort(r.day)}</b><small>${r.n} กะ</small></td>${'ABC'.split('').map(c=>cell(r.per[c],c)).join('')}
+        <td class="n day">${r.D.sugar==null?'<span class="na">—</span>':`<b class="num">${fmt(r.D.sugar)}</b><small class="num">${fmt(r.D.f10,2)} %</small>`}</td><td class="n num">${fmt(r.D.cane,0)}</td></tr>`).join(''):'<tr><td colspan="6" class="na">กำลังโหลด…</td></tr>'}</tbody></table></div></section>`;
+}
+
+// ---------- sign-in (4 editors, name + PIN; viewers need nothing) ----------
+function whoHtml(){if(!REMOTE)return '';const u=who();
+  return u?`<div class="whoin">${ICO.pen}<span>กำลังกรอกในชื่อ<b>${u.name}</b></span><button data-chpin>เปลี่ยนรหัส</button><button data-logout>ออก</button></div>`:`<button class="whobtn" data-login>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</button>`}
+async function openLogin(){const dl=$('#pop');st.pop=null;
+  dl.innerHTML=`<div class="phd"><h2>${ICO.lock}เข้าสู่ระบบเพื่อกรอก</h2><button class="x" data-close aria-label="ปิด">${ICO.x}</button></div>
+    <form class="pbody login" id="loginForm"><label>ชื่อ<select id="lgName" required><option value="">กำลังโหลดรายชื่อ…</option></select></label>
+      <label>รหัส<input id="lgPin" type="password" autocomplete="current-password" required></label>
+      <p class="lgerr" id="lgErr" role="alert"></p><button class="save" type="submit">เข้าสู่ระบบ</button>
+      <p class="note">คนทั่วไปดูข้อมูลได้โดยไม่ต้องเข้าสู่ระบบ</p></form>`;
+  if(!dl.open)dl.showModal();
+  try{const j=await apiGet('users','');$('#lgName').innerHTML='<option value="">เลือกชื่อ</option>'+(j.users||[]).map(n=>`<option>${n}</option>`).join('')}catch(e){$('#lgErr').textContent='โหลดรายชื่อไม่ได้'}
+}
+document.addEventListener('submit',async e=>{if(e.target.id!=='loginForm')return;e.preventDefault();
+  const name=$('#lgName').value,pin=$('#lgPin').value,btn=e.target.querySelector('button[type=submit]');btn.disabled=true;$('#lgErr').textContent='';
+  try{const r=await apiPost({action:'login',user:name,pin});if(r.error)throw new Error(r.error);
+    sessionStorage.setItem('msb_user',JSON.stringify({name,pin}));$('#pop').close();toast('เข้าสู่ระบบแล้ว · '+name);render()}
+  catch(err){$('#lgErr').textContent=err.message;btn.disabled=false}});
+async function openChpin(){const dl=$('#pop'),u=who();if(!u)return openLogin();st.pop=null;const adm=u.name==='Admin';
+  dl.innerHTML=`<div class="phd"><h2>${ICO.lock}เปลี่ยนรหัส</h2><button class="x" data-close aria-label="ปิด">${ICO.x}</button></div>
+    <form class="pbody login" id="chpinForm">
+      ${adm?`<label>เปลี่ยนรหัสของ<select id="cpUser"><option>${u.name}</option></select></label>`:`<p class="note">บัญชี <b>${u.name}</b></p>`}
+      <label>รหัสปัจจุบันของคุณ<input id="cpOld" type="password" autocomplete="current-password" required></label>
+      <label>รหัสใหม่<input id="cpNew" type="password" autocomplete="new-password" minlength="4" maxlength="20" required></label>
+      <label>ยืนยันรหัสใหม่<input id="cpNew2" type="password" autocomplete="new-password" minlength="4" maxlength="20" required></label>
+      <p class="lgerr" id="cpErr" role="alert"></p><button class="save" type="submit">บันทึกรหัสใหม่</button>
+      ${adm?'<p class="note">Admin ตั้งรหัสใหม่ให้คนที่ลืมรหัสได้</p>':''}</form>`;
+  if(!dl.open)dl.showModal();
+  if(adm)try{const j=await apiGet('users','');$('#cpUser').innerHTML=(j.users||[]).map(n=>`<option ${n===u.name?'selected':''}>${n}</option>`).join('')}catch(e){}
+}
+document.addEventListener('submit',async e=>{if(e.target.id!=='chpinForm')return;e.preventDefault();
+  const u=who(),btn=e.target.querySelector('button[type=submit]'),err=$('#cpErr'),target=$('#cpUser')?$('#cpUser').value:u.name;
+  const oldp=$('#cpOld').value,np=$('#cpNew').value;err.textContent='';
+  if(np!==$('#cpNew2').value){err.textContent='รหัสใหม่ทั้งสองช่องไม่ตรงกัน';return}
+  if(!/^\S{4,20}$/.test(np)){err.textContent='รหัสใหม่ต้องยาว 4–20 ตัว และไม่มีช่องว่าง';return}
+  btn.disabled=true;
+  try{const r=await apiPost({action:'chpin',user:u.name,pin:oldp,target,newpin:np});if(r.error)throw new Error(r.error);
+    if(target===u.name)sessionStorage.setItem('msb_user',JSON.stringify({name:u.name,pin:np}));
+    $('#pop').close();toast(target===u.name?'เปลี่ยนรหัสแล้ว':'ตั้งรหัสใหม่ให้ '+target+' แล้ว')}
+  catch(x){err.textContent=x.message;btn.disabled=false}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-chpin]')){e.preventDefault();openChpin()}
+  if(e.target.closest('[data-login]')){e.preventDefault();openLogin()}
+  if(e.target.closest('[data-logout]')){sessionStorage.removeItem('msb_user');toast('ออกจากระบบแล้ว');render()}});
+function render(){
+  $('#who').innerHTML=whoHtml();
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===st.view));
+  document.body.classList.toggle('fit',st.view==='dash');
+  if(!st.data)return;
+  const d=st.data;
+  $('#title').innerHTML=st.view==='trend'?titleHtml('ย้อนหลังรายกะ',`ย้อนหลัง ${st.trend?st.trend.length:st.range} วัน (ตั้งแต่ ${st.trend?thShort(st.trend[0].day):"…"}) ถึง ${thDate(d.day)} · กดแถวเพื่อเปิดวันนั้น`):st.view==='input'?titleHtml('บันทึกข้อมูลรายกะ','ค่าจาก MOIS ขึ้นให้เอง กรอกช่องสีส้มแล้วกดบันทึก'):titleHtml('แต่ละกะทำน้ำตาลได้เท่าไหร่','วันผลิต 08:00 ถึง 08:00 วันถัดไป · กดการ์ดเพื่อดูรายละเอียด');
+  const a=document.activeElement,keep=a&&a.dataset&&a.dataset.k,pos=keep&&a.selectionStart;
+  $('#hero').innerHTML=st.view==='input'?heroInput():st.view==='trend'?heroTrend():heroDash();
+  $('#app').innerHTML=st.view==='input'?viewInput():st.view==='trend'?viewTrend():viewDash();
+  if(keep){const n=document.querySelector(`input[data-k="${keep}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}
+  if(st.view==='dash'||st.view==='trend'){drawChart();if(!st.trend)loadTrend()}
+  const dl=$('#pop');if(dl.open&&st.pop)dl.innerHTML=popHtml();
+}
+window.addEventListener('resize',()=>{if(st.view==='dash'||st.view==='trend')drawChart()});
+
+// ---------- events ----------
+document.addEventListener('click',async e=>{
+  const gi=e.target.closest('[data-goinput]');if(gi){e.preventDefault();const dl=$('#pop');if(dl.open)dl.close();st.view='input';st.shift=gi.dataset.goinput;st.draft={};location.hash='input';render();window.scrollTo(0,0);return}
+  if(e.target.closest('[data-close]')||e.target.id==='pop'){$('#pop').close();return}
+  const kb=e.target.closest('[data-kshift]');if(kb){st.kshift=kb.dataset.kshift;render();return}
+  const pp=e.target.closest('[data-pop]');if(pp){openPop(pp.dataset.pop);return}
+  const nav=e.target.closest('.nav a');if(nav){const v=nav.dataset.v;
+    st.view=v;location.hash=v==='dash'?'':v;render();window.scrollTo(0,0);return}
+  const gd=e.target.closest('[data-goday]');if(gd){st.view='dash';location.hash='';setDay(gd.dataset.goday);window.scrollTo(0,0);return}
+  const sh=e.target.closest('[data-shift]');if(sh){st.shift=sh.dataset.shift;st.draft={};render();return}
+  const mt=e.target.closest('[data-metric]');if(mt){st.metric=mt.dataset.metric;render();return}
+  const rg=e.target.closest('[data-range]');if(rg){st.range=+rg.dataset.range;st.trend=null;render();return}
+  if(e.target.closest('#save')){const btn=$('#save');if(document.querySelector('.row.bad')){toast('มีช่องที่ไม่ใช่ตัวเลข แก้ก่อนบันทึก');document.querySelector('.row.bad input').focus();return}
+    const label=btn.innerHTML;btn.disabled=true;btn.innerHTML='<span class="spin" aria-hidden="true"></span>กำลังบันทึก…';
+    const vals={},day={};for(const k in st.draft)(k==='ccs'?day:vals)[k]=st.draft[k];
+    if(!canEdit()){openLogin();return}const u=who()||{};const post=b=>apiPost(REMOTE?{action:'save',user:u.name,pin:u.pin,...b}:b);
+    try{const r1=await post({day:st.day,shift:st.shift,values:vals});if(r1.error)throw new Error(r1.error);
+      if(Object.keys(day).length){const r2=await post({day:st.day,shift:'D',values:day});if(r2.error)throw new Error(r2.error)}
+      toast('บันทึกกะ '+st.shift+' แล้ว');st.trend=null;load()}catch(err){btn.disabled=false;btn.innerHTML=label;if(/PIN/.test(err.message)){sessionStorage.removeItem('msb_user');render()}toast('บันทึกไม่สำเร็จ ('+err.message+') ลองกดบันทึกอีกครั้ง')}
+  }
+});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
+  const t=e.target.value.trim().replace(/,/g,'');const rw=e.target.closest('.row');if(t!==''&&!isFinite(+t)){rw&&rw.classList.add('bad');e.target.setAttribute('aria-invalid','true');return}rw&&rw.classList.remove('bad');e.target.removeAttribute('aria-invalid');
+  st.draft[k]=t===''?null:+t;const r=$('#results');if(r)r.innerHTML=resultsHtml();$('#hero').innerHTML=heroInput()});
+document.addEventListener('keydown',e=>{const pp=e.target.closest&&e.target.closest('article[data-pop]');if(pp&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPop(pp.dataset.pop)}});
+$('#pop').addEventListener('close',()=>{st.pop=null});
+$('#day').min=START;
+$('#day').addEventListener('change',e=>e.target.value&&setDay(e.target.value));
+const shiftDay=n=>{const d=new Date(st.day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);setDay(d.toISOString().slice(0,10))};
+$('#today').onclick=()=>setDay(ictDay());
+$('#prev').onclick=e=>{e.preventDefault();shiftDay(-1)};$('#next').onclick=e=>{e.preventDefault();shiftDay(1)};
+setInterval(()=>{if(!Object.keys(st.draft).length)load(true)},60000);   // refresh MOIS values every minute while nothing is being typed
+setDay((new URLSearchParams(location.search).get('d')||'').match(/^\d{4}-\d{2}-\d{2}$/)?new URLSearchParams(location.search).get('d'):ictDay());
+</script>
+</body>
+</html>

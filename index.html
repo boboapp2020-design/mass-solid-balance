@@ -520,6 +520,8 @@ body.ro .sh .go,body.ro .pfoot .cta,body.ro .nodata .cta{opacity:.45;filter:gray
 .sh .go{margin-top:10px}
 
 .rail .who{position:relative;z-index:3}
+
+#app .card.tchart{margin-top:18px}
 </style>
 </head>
 <body>
@@ -908,7 +910,7 @@ function render(){
   document.body.classList.toggle('fit',st.view==='dash');
   if(!st.data)return;
   const d=st.data;
-  $('#title').innerHTML=st.view==='trend'?titleHtml('ย้อนหลังรายกะ',`ย้อนหลัง ${st.trend?st.trend.length:st.range} วัน (ตั้งแต่ ${st.trend?thShort(st.trend[0].day):"…"}) ถึง ${thDate(d.day)} · กดแถวเพื่อเปิดวันนั้น`):st.view==='input'?titleHtml('บันทึกข้อมูลรายกะ','ค่าจาก MOIS ขึ้นให้เอง กรอกช่องสีส้มแล้วกดบันทึก'):titleHtml('แต่ละกะทำน้ำตาลได้เท่าไหร่','วันผลิต 08:00 ถึง 08:00 วันถัดไป · กดการ์ดเพื่อดูรายละเอียด');
+  $('#title').innerHTML=st.view==='trend'?titleHtml('ย้อนหลังรายกะ',`ย้อนหลัง ${st.trend?st.trend.length:st.range} วัน (ตั้งแต่ ${st.trend?thShort(st.trend[0].day):"…"}) ถึง ${thDate(d.day)} · กดแถวเพื่อเปิดวันนั้น`):st.view==='input'?titleHtml('บันทึกข้อมูลรายกะ','ค่าจาก MOIS ขึ้นให้เอง กรอกช่องสีส้มแล้วกดบันทึก'):titleHtml('แดชบอร์ดรายงาน','วันผลิต 08:00 ถึง 08:00 วันถัดไป · กดการ์ดเพื่อดูรายละเอียด');
   const a=document.activeElement,keep=a&&a.dataset&&a.dataset.k,pos=keep&&a.selectionStart;
   $('#hero').innerHTML=st.view==='input'?heroInput():st.view==='trend'?heroTrend():heroDash();
   $('#app').innerHTML=st.view==='input'?viewInput():st.view==='trend'?viewTrend():viewDash();

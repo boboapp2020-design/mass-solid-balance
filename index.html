@@ -518,6 +518,8 @@ body.ro .sh .go,body.ro .pfoot .cta,body.ro .nodata .cta{opacity:.45;filter:gray
 .cm u{text-decoration:none;font-size:13px;color:var(--faint);margin-left:3px;font-weight:400}
 .sh .yl{position:relative;z-index:1;margin:8px 0 0;font-size:13px;color:var(--faint)}.sh .yl b{font-family:'Kanit';font-size:18px;color:var(--cd)}
 .sh .go{margin-top:10px}
+
+.rail .who{position:relative;z-index:3}
 </style>
 </head>
 <body>
@@ -893,7 +895,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-chpin]')){e.pre
 // lock ratio: the layout is designed at 1440×900 and scales as one piece on any desktop screen
 const DW=1440,DH=900;
 function fitScale(){const w=innerWidth,h=innerHeight,de=document.documentElement;
-  let z=1;if(w>=1000){z=w/DW;if(st.view==='dash')z=Math.min(z,h/DH);z=Math.max(.6,Math.min(1.6,z))}
+  let z=1;if(w>=1000){z=Math.max(.6,Math.min(1.6,w/DW,h/DH))}   // same scale on every page
   de.style.zoom=z===1?'':z;de.style.setProperty('--vh',(h/z/100)+'px');de.style.setProperty('--vw',(w/z/100)+'px')}
 let rsT;addEventListener('resize',()=>{const z0=document.documentElement.style.zoom;fitScale();if(document.documentElement.style.zoom!==z0&&st.data){clearTimeout(rsT);rsT=setTimeout(()=>{if(!Object.keys(st.draft).length)render()},150)}});
 function render(){
